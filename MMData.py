@@ -238,7 +238,7 @@ class MatplotlibCanvas(FigureCanvas):
     def update_cursor(self, t_ms, offset_ms):
         if self.df is None: return
         idx = find_closest_data_index(self.df, t_ms + offset_ms)
-        self.point_marker.set_data([self.df.loc[idx, 'Relative_Time_s']], [self.df.loc[idx, 'Amag_F_norm']])
+        self.point_marker.set_data([self.df.loc[idx, 'Relative_Time_s']], [self.df.loc[idx, 'Amag_F']])
         self.draw()
 
 class SpectrogramCanvas(QGraphicsView):
@@ -473,7 +473,6 @@ class SyncPlayer(QMainWindow):
         row_act.addWidget(self.toggle_spec_btn)
         row_act.addWidget(self.abnormal_cb)
         row_act.addWidget(clr_btn)
-        row_act.addWidget(self.abnormal_checkbox)
         row_act.addWidget(self.save_btn)
         ctrls.addLayout(row_act)
         
@@ -652,7 +651,7 @@ class SyncPlayer(QMainWindow):
         exists = os.path.exists(LOG_FILE)
         try:
             with open(LOG_FILE, 'a', newline='') as f:
-                w = csv.DictWriter(f, fieldnames=fieldnames)
+                w = csv.DictWriter(f, fieldnames=log.keys())
                 if not exists: w.writeheader()
                 w.writerow(log)
             self.next_file()

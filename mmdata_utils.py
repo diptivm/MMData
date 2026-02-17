@@ -17,7 +17,7 @@ def find_video_csv_pair(directory):
         if os.path.isfile(full_path):
             if item.lower().endswith(('.mp4', '.avi', '.mov', '.mkv', '.webm')) and video_file is None:
                 video_file = full_path
-            elif item.lower().endswith('.csv') and csv_file is None:
+            elif item.lower().endswith('.csv') and item.lower() != 'sync_log.csv' and csv_file is None:
                 csv_file = full_path
             if video_file and csv_file:
                 break
