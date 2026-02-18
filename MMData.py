@@ -430,6 +430,10 @@ class SyncPlayer(QMainWindow):
         row_play.addSpacing(20)
         row_play.addWidget(QLabel("Sync Offset:"))
         row_play.addWidget(self.offset_slider)
+        self.offset_lbl = QLabel("0 ms")
+        self.offset_lbl.setFixedWidth(80)
+        self.offset_lbl.setStyleSheet("color: #00bcd4; font-size: 14px;")
+        row_play.addWidget(self.offset_lbl)
         ctrls.addLayout(row_play)
 
         # Row 2: Markers (Grid Layout for better look)
@@ -628,7 +632,9 @@ class SyncPlayer(QMainWindow):
         self.video_lbl.setPixmap(QPixmap.fromImage(qimg).scaled(self.video_lbl.size(), Qt.KeepAspectRatio))
 
     def update_offset(self, val):
-        self.offset_ms = val - 30000; self.plot.update_cursor(self.video_time_ms, self.offset_ms)
+        self.offset_ms = val - 30000
+        self.offset_lbl.setText(f"{self.offset_ms} ms")
+        self.plot.update_cursor(self.video_time_ms, self.offset_ms)
 
     def add_mark(self, key):
         self.marks[key] = self.video_time_ms; self.plot.set_marker(key, self.video_time_ms, self.offset_ms)
@@ -675,6 +681,92 @@ class SyncPlayer(QMainWindow):
         }
         if e.key() in mapping: mapping[e.key()]()
         else: super().keyPressEvent(e)
+
+def capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_path, window_s=5.0):
+    """Render a composite screenshot (video frame + IMU plot) without GUI."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as mplt
+
+    # Extract video frame
+    cap = cv2.VideoCapture(video_path)
+    cap.set(cv2.CAP_PROP_POS_MSEC, seek_ms)
+    ret, frame = cap.read()
+    cap.release()
+    if not ret:
+        print(f"Warning: Could not read frame at {seek_ms}ms from {video_path}")
+        return False
+    frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+
+    # Load and process IMU data
+    df, err = load_data(csv_path)
+    if df is None:
+        print(f"Warning: Could not load CSV: {err}")
+        return False
+
+    mag = np.sqrt(df['Ax']**2 + df['Ay']**2 + df['Az']**2)
+    mag = (mag - np.mean(mag)) / np.std(mag)
+    gmag = np.sqrt(df['Gx']**2 + df['Gy']**2 + df['Gz']**2)
+    gmag = (gmag - np.mean(gmag)) / np.std(gmag)
+    diffs = np.diff(df['Relative_Time_s'])
+    fs = 1.0 / np.mean(diffs) if len(diffs) > 0 else 100.0
+    amag_f = apply_lowpass(mag, 5.0, fs)
+    gmag_f = apply_lowpass(gmag, 5.0, fs)
+
+    # Cursor position in IMU time
+    cursor_s = (seek_ms + offset_ms) / 1000.0
+
+    # Create composite figure
+    fig, (ax_vid, ax_imu) = mplt.subplots(1, 2, figsize=(14, 5), dpi=120,
+                                           gridspec_kw={'width_ratios': [1, 1.5]})
+    fig.patch.set_facecolor('#2b2b2b')
+
+    # Left: video frame
+    ax_vid.imshow(frame_rgb)
+    ax_vid.set_title(f'Video @ {seek_ms}ms', color='white', fontsize=10)
+    ax_vid.axis('off')
+
+    # Right: IMU plot
+    ax_imu.set_facecolor('#1e1e1e')
+    t = df['Relative_Time_s'].values
+    ax_imu.plot(t, mag, color='#80deea', lw=0.8, alpha=0.3)
+    ax_imu.plot(t, amag_f, color='#00bcd4', lw=1.5, label='Accel (5Hz)')
+    ax_imu.plot(t, gmag.values if hasattr(gmag, 'values') else gmag, color='#f069ab', lw=0.8, alpha=0.3)
+    ax_imu.plot(t, gmag_f, color='#69f0ae', lw=1.5, label='Gyro (5Hz)')
+    ax_imu.axvline(x=cursor_s, color='#ff5252', lw=2, label=f'Cursor ({offset_ms:+d}ms offset)')
+    ax_imu.set_xlim(cursor_s - window_s, cursor_s + window_s)
+    ax_imu.set_title(f'IMU — offset: {offset_ms:+d}ms', color='white', fontsize=10)
+    ax_imu.set_xlabel('Time (s)', color='#e0e0e0')
+    ax_imu.tick_params(colors='#e0e0e0')
+    for spine in ax_imu.spines.values():
+        spine.set_color('#555555')
+    ax_imu.grid(True, ls='--', alpha=0.2, color='#555555')
+    ax_imu.legend(fontsize=7, loc='upper left', framealpha=0.2, facecolor='#2b2b2b',
+                  edgecolor='#555555', labelcolor='white')
+
+    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else '.', exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(output_path, facecolor=fig.get_facecolor())
+    mplt.close(fig)
+    print(f"Saved: {output_path}")
+    return True
+
+
+def batch_screenshots(data_dir, seek_offset_pairs, output_dir):
+    """Batch-generate composite screenshots for a list of (seek_ms, offset_ms) pairs."""
+    video_path, csv_path = find_video_csv_pair(data_dir)
+    if not video_path or not csv_path:
+        print(f"Error: Could not find video/CSV pair in {data_dir}")
+        return
+
+    dirname = os.path.basename(os.path.normpath(data_dir))
+    os.makedirs(output_dir, exist_ok=True)
+
+    for seek_ms, offset_ms in seek_offset_pairs:
+        filename = f"{dirname}_seek{seek_ms}_offset{offset_ms}.png"
+        output_path = os.path.join(output_dir, filename)
+        capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_path)
+
 
 if __name__ == '__main__':
     app = QApplication(sys.argv); player = SyncPlayer(); player.show(); sys.exit(app.exec_())
