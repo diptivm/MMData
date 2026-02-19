@@ -4,13 +4,51 @@
 
 | Data Pair      | Best Offset (ms) | Confidence   | Key Anchor Point                                   |
 |----------------|-------------------|--------------|-----------------------------------------------------|
-| Arya_Aframe_2  | +2500             | High         | Jump-on peak at IMU 7.08s <-> video 4576ms            |
-| Arya_Aframe_3  | +1200             | High         | Jump-on peak at IMU 4.99s <-> video 3791ms            |
-| Arya_Aframe_4  | +4200             | Medium-High  | Jump-on peak at IMU 8.10s <-> video 3901ms            |
+| Arya_Aframe_2  | +2500             | High         | Jump-on peak at IMU 7.08s <-> video 4576ms (frame 1098) |
+| Arya_Aframe_3  | +1200             | High         | Jump-on peak at IMU 4.99s <-> video 3791ms (frame 910)  |
+| Arya_Aframe_4  | +4200             | Medium-High  | Jump-on peak at IMU 8.10s <-> video 3901ms (frame 936)  |
 
-The offset is defined as: `IMU_time = video_time + offset`. A positive offset means the IMU recording started before the video.
+The offset is defined as: `IMU_time = video_time + offset`. A positive offset means the IMU recording started before the video. All videos are 240fps.
 
 > **Note on Aframe_4 confidence:** The offset was derived with the same systematic methodology as the other two, but the visual cross-verification was less thorough — the session was interrupted after generating the verification screenshots but before fully reviewing them.
+
+### Detailed Anchor Points (frame indices at 240fps)
+
+**Arya_Aframe_2** (offset +2500ms, 1462 frames total)
+
+| Landmark             | IMU Time (ms) | Video Time (ms) | Frame | Note |
+|----------------------|---------------|-----------------|-------|------|
+| Approach stride 1    | 6185          | 3685            | 884   |      |
+| Approach stride 2    | 6427          | 3927            | 942   |      |
+| Approach stride 3    | 6679          | 4179            | 1003  |      |
+| **Jump-on peak**     | **7076**      | **4576**        | **1098** | Primary anchor |
+| On-aframe impact     | 7320          | 4820            | 1157  |      |
+| Apex zone            | 7900          | 5400            | 1296  |      |
+| Jump-off peak        | 8525          | 6025            | 1446  | Near end of video |
+
+**Arya_Aframe_3** (offset +1200ms, 1370 frames total)
+
+| Landmark             | IMU Time (ms) | Video Time (ms) | Frame | Note |
+|----------------------|---------------|-----------------|-------|------|
+| Approach stride 1    | 4098          | 2898            | 696   |      |
+| Approach stride 2    | 4343          | 3143            | 754   |      |
+| Approach stride 3    | 4581          | 3381            | 811   |      |
+| **Jump-on peak**     | **4991**      | **3791**        | **910** | Primary anchor |
+| On-aframe impact     | 5199          | 3999            | 960   |      |
+| Apex zone            | 5800          | 4600            | 1104  |      |
+| Jump-off peak        | 6816          | 5616            | 1348  | Near end of video |
+
+**Arya_Aframe_4** (offset +4200ms, 1273 frames total)
+
+| Landmark             | IMU Time (ms) | Video Time (ms) | Frame | Note |
+|----------------------|---------------|-----------------|-------|------|
+| Approach stride 1    | 7364          | 3164            | 759   |      |
+| Approach stride 2    | 7617          | 3417            | 820   |      |
+| Approach stride 3    | 7868          | 3668            | 880   |      |
+| **Jump-on peak**     | **8101**      | **3901**        | **936** | Primary anchor |
+| On-aframe impact     | 8340          | 4140            | 994   |      |
+| Apex zone            | 9000          | 4800            | 1152  |      |
+| Jump-off peak        | 9883          | 5683            | --    | Past end of video |
 
 ---
 
