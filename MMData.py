@@ -430,11 +430,32 @@ class SyncPlayer(QMainWindow):
         row_play.addSpacing(20)
         row_play.addWidget(QLabel("Sync Offset:"))
         row_play.addWidget(self.offset_slider)
-        self.offset_lbl = QLabel("0 ms")
-        self.offset_lbl.setFixedWidth(80)
-        self.offset_lbl.setStyleSheet("color: #00bcd4; font-size: 14px;")
-        row_play.addWidget(self.offset_lbl)
+        self.offset_input = QLineEdit("0")
+        self.offset_input.setFixedWidth(90)
+        self.offset_input.setStyleSheet("color: #00bcd4; font-size: 14px; background-color: #3c3f41; border: 1px solid #555555; border-radius: 4px; padding: 2px 4px;")
+        self.offset_input.setAlignment(Qt.AlignRight)
+        self.offset_input.returnPressed.connect(self.apply_offset_input)
+        row_play.addWidget(self.offset_input)
+        row_play.addWidget(QLabel("ms"))
         ctrls.addLayout(row_play)
+
+        # Row 1b: Video Seek (ms) & IMU Time
+        row_seek = QHBoxLayout()
+        row_seek.addWidget(QLabel("Video Seek (ms):"))
+        self.seek_input = QLineEdit("0")
+        self.seek_input.setFixedWidth(100)
+        self.seek_input.setStyleSheet("color: #ffffff; background-color: #3c3f41; border: 1px solid #555555; border-radius: 4px; padding: 2px 4px;")
+        self.seek_input.setAlignment(Qt.AlignRight)
+        self.seek_input.returnPressed.connect(self.apply_seek_input)
+        row_seek.addWidget(self.seek_input)
+        row_seek.addSpacing(30)
+        row_seek.addWidget(QLabel("IMU Time:"))
+        self.imu_time_lbl = QLabel("0 ms")
+        self.imu_time_lbl.setFixedWidth(120)
+        self.imu_time_lbl.setStyleSheet("color: #69f0ae; font-size: 14px; font-weight: bold;")
+        row_seek.addWidget(self.imu_time_lbl)
+        row_seek.addStretch()
+        ctrls.addLayout(row_seek)
 
         # Row 2: Markers (Grid Layout for better look)
         marker_layout = QHBoxLayout()
@@ -557,6 +578,8 @@ class SyncPlayer(QMainWindow):
             self.video_time_ms = 0
             self.is_playing = False
             self.play_btn.setText("▶ PLAY")
+            self.seek_input.setText("0")
+            self.update_imu_time_display()
             self.show_frame()
 
     def toggle_play(self):
@@ -601,6 +624,8 @@ class SyncPlayer(QMainWindow):
                 self.display_img(frame)
                 self.plot.update_cursor(self.video_time_ms, self.offset_ms)
                 self.spectrogram.update_cursor(self.video_time_ms)
+                self.seek_input.setText(str(self.video_time_ms))
+                self.update_imu_time_display()
             else:
                 self.is_playing = False
                 self.play_btn.setText("▶ PLAY")
@@ -616,6 +641,8 @@ class SyncPlayer(QMainWindow):
                 self.display_img(frame)
                 self.plot.update_cursor(self.video_time_ms, self.offset_ms)
                 self.spectrogram.update_cursor(self.video_time_ms)
+                self.seek_input.setText(str(self.video_time_ms))
+                self.update_imu_time_display()
 
     def show_frame(self):
         if self.cap:
@@ -633,8 +660,39 @@ class SyncPlayer(QMainWindow):
 
     def update_offset(self, val):
         self.offset_ms = val - 30000
-        self.offset_lbl.setText(f"{self.offset_ms} ms")
+        self.offset_input.setText(str(self.offset_ms))
+        self.update_imu_time_display()
         self.plot.update_cursor(self.video_time_ms, self.offset_ms)
+
+    def apply_offset_input(self):
+        try:
+            val = int(self.offset_input.text())
+            slider_val = max(0, min(60000, val + 30000))
+            self.offset_slider.setValue(slider_val)
+        except ValueError:
+            self.offset_input.setText(str(self.offset_ms))
+
+    def apply_seek_input(self):
+        try:
+            seek_ms = int(self.seek_input.text())
+            if self.cap:
+                self.cap.set(cv2.CAP_PROP_POS_MSEC, seek_ms)
+                ret, frame = self.cap.read()
+                if ret:
+                    self.video_time_ms = int(self.cap.get(cv2.CAP_PROP_POS_MSEC))
+                    self.seek_input.setText(str(self.video_time_ms))
+                    self.time_slider.setValue(int(self.cap.get(cv2.CAP_PROP_POS_FRAMES)))
+                    self.audio_player.setPosition(self.video_time_ms)
+                    self.display_img(frame)
+                    self.plot.update_cursor(self.video_time_ms, self.offset_ms)
+                    self.spectrogram.update_cursor(self.video_time_ms)
+                    self.update_imu_time_display()
+        except ValueError:
+            self.seek_input.setText(str(self.video_time_ms))
+
+    def update_imu_time_display(self):
+        imu_time = self.video_time_ms + self.offset_ms
+        self.imu_time_lbl.setText(f"{imu_time} ms")
 
     def add_mark(self, key):
         self.marks[key] = self.video_time_ms; self.plot.set_marker(key, self.video_time_ms, self.offset_ms)
@@ -671,10 +729,15 @@ class SyncPlayer(QMainWindow):
             QMessageBox.information(self, "Done", "All files in directory processed!")
 
     def keyPressEvent(self, e):
+        # Don't intercept keys when typing in an input field
+        focused = QApplication.focusWidget()
+        if isinstance(focused, QLineEdit):
+            super().keyPressEvent(e)
+            return
         mapping = {
             Qt.Key_Space: self.toggle_play,
             Qt.Key_S: lambda: self.add_mark('stride_start'),
-            Qt.Key_D: lambda: self.add_mark('obs_start'), 
+            Qt.Key_D: lambda: self.add_mark('obs_start'),
             Qt.Key_F: lambda: self.add_mark('obs_stop'),
             Qt.Key_G: lambda: self.add_mark('stride_stop'),
             Qt.Key_Return: self.save_data
