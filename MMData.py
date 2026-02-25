@@ -26,8 +26,9 @@ from mmdata_utils import find_video_csv_pair, ensure_audio_extracted
 
 # --- CONFIGURATION ---
 DOWNSCALED_VIDEO_PREFIX = 'downscaled_720p_v3_'
-OFFSET_RANGE_MS = 30000 
-VIDEO_SIZE = (620, 440) 
+OFFSET_RANGE_MS = 30000
+VIDEO_SIZE = (620, 440)
+MASTER_CSV = 'FIXEDMasterAlignments/Arya_clean_master.csv'
 
 # --- TOOLTIPS ---
 TOOLTIPS = {
@@ -235,6 +236,22 @@ class MatplotlibCanvas(FigureCanvas):
         label.set_position((time_s, self.ax.get_ylim()[1])); label.set_text(key.upper().replace('_', ' ')); label.set_alpha(1.0)
         self.draw()
 
+    def highlight_region(self, start_row, end_row):
+        """Highlight the IMU region between start_row and end_row indices."""
+        if self.df is None or start_row is None or end_row is None:
+            return
+        start_row = max(0, min(start_row, len(self.df) - 1))
+        end_row = max(0, min(end_row, len(self.df) - 1))
+        t_start = self.df.iloc[start_row]['Relative_Time_s']
+        t_end = self.df.iloc[end_row]['Relative_Time_s']
+        self.ax.axvspan(t_start, t_end, alpha=0.15, color='#ffeb3b', zorder=0,
+                        label=f'Master region [{start_row}:{end_row}]')
+        self.ax.axvline(x=t_start, color='#ffeb3b', ls='--', lw=1.2, alpha=0.6)
+        self.ax.axvline(x=t_end, color='#ffeb3b', ls='--', lw=1.2, alpha=0.6)
+        self.ax.legend(fontsize=7, loc='upper left', framealpha=0.2, facecolor='#2b2b2b',
+                       edgecolor='#555555', labelcolor='white')
+        self.draw()
+
     def update_cursor(self, t_ms, offset_ms):
         if self.df is None: return
         idx = find_closest_data_index(self.df, t_ms + offset_ms)
@@ -353,6 +370,7 @@ class SyncPlayer(QMainWindow):
         self.marker_btns = {}
         self.audio_player = QMediaPlayer(None, QMediaPlayer.VideoSurface)
         self.playback_rate = 0.25
+        self.master_alignments = self._load_master_alignments()
         
         self.central = QWidget()
         self.setCentralWidget(self.central)
@@ -510,6 +528,30 @@ class SyncPlayer(QMainWindow):
         # Enforce initial visibility state
         self.toggle_spectrogram()
 
+    def _load_master_alignments(self):
+        """Load master alignments CSV into a dict keyed by Repetition name.
+        Computes idx_start/idx_end from Offset, Anchor_Offset, span_start, span_end."""
+        master_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), MASTER_CSV)
+        if not os.path.exists(master_path):
+            print(f"Master alignments not found at {master_path}")
+            return {}
+        try:
+            df = pd.read_csv(master_path)
+            alignments = {}
+            for _, row in df.iterrows():
+                offset = int(row['Offset']) - int(row['Anchor_Offset'])
+                idx_start = int(row['span_start'] + offset)
+                idx_end = int(row['span_end'] + offset)
+                alignments[row['Repetition']] = {
+                    'idx_start': idx_start,
+                    'idx_end': idx_end,
+                }
+            print(f"Loaded {len(alignments)} master alignments")
+            return alignments
+        except Exception as e:
+            print(f"Error loading master alignments: {e}")
+            return {}
+
     def change_speed(self, text):
         rate = float(text.replace('x', ''))
         self.playback_rate = rate
@@ -560,6 +602,14 @@ class SyncPlayer(QMainWindow):
         df, _ = load_data(c)
         if df is not None:
             self.plot.update_data(df)
+
+            # Highlight master alignment region if available
+            rep_name = os.path.basename(dir_path)
+            if rep_name in self.master_alignments:
+                align = self.master_alignments[rep_name]
+                self.plot.highlight_region(align['idx_start'], align['idx_end'])
+                print(f"Highlighted master region for {rep_name}: rows {align['idx_start']}..{align['idx_end']}")
+
             if self.cap: self.cap.release()
             self.cap = cv2.VideoCapture(v)
             self.current_video_path = v

@@ -1,0 +1,3 @@
+1. Start of activity of dog in video could precede dog entering the visible frame in the video.
+2. Even though jumping on and off the Aframe typically correspond to high IMU peaks, these activities may not necessarily correspond to the largest peaks. Sometimes larger peaks may occur in the approach strides for example.
+3. Actually the lowest acceleration dip that is surrounded by larger periodic peaks on both sides in the IMU stream is usually the most reliable anchor for alignment. Ensure that during this motion, the dog is at the apex in the video, and is or is close to being in mid-air. See /Users/DiptiVM1/Projects/MMData/Examples/Examples-Aframe/In Jump over Aframe apex.png for example. You could examine finer offset sweeps in this range if necessary. 

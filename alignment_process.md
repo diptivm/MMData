@@ -1,6 +1,16 @@
 # Video-to-IMU Alignment Process
 
-## Summary of Results
+## Summary of Results (Revised — Apex Dip Anchor)
+
+| Data Pair      | Best Offset (ms) | Confidence   | Key Anchor Point                                   |
+|----------------|-------------------|--------------|-----------------------------------------------------|
+| Arya_Aframe_2  | **+2750**         | High         | Apex dip at IMU 8.147s <-> video 5397ms (frame 1295) |
+| Arya_Aframe_3  | **+1050**         | High         | Apex dip at IMU 5.640s <-> video 4590ms (frame 1102) |
+| Arya_Aframe_4  | **+4500**         | Medium-High  | Apex dip at IMU 9.004s <-> video 4504ms (frame 1081) |
+
+The offset is defined as: `IMU_time = video_time + offset`. A positive offset means the IMU recording started before the video. All videos are 240fps.
+
+### Previous results (Run 1 — Jump-on Peak Anchor)
 
 | Data Pair      | Best Offset (ms) | Confidence   | Key Anchor Point                                   |
 |----------------|-------------------|--------------|-----------------------------------------------------|
@@ -8,9 +18,7 @@
 | Arya_Aframe_3  | +1200             | High         | Jump-on peak at IMU 4.99s <-> video 3791ms (frame 910)  |
 | Arya_Aframe_4  | +4200             | Medium-High  | Jump-on peak at IMU 8.10s <-> video 3901ms (frame 936)  |
 
-The offset is defined as: `IMU_time = video_time + offset`. A positive offset means the IMU recording started before the video. All videos are 240fps.
-
-> **Note on Aframe_4 confidence:** The offset was derived with the same systematic methodology as the other two, but the visual cross-verification was less thorough — the session was interrupted after generating the verification screenshots but before fully reviewing them.
+> These Run 1 offsets used the biggest IMU peak (jump-on impact) as the primary anchor. See [Run 2 corrections](#run-2-re-alignment-using-apex-dip-anchor) for why the apex dip is a more reliable anchor.
 
 ### Detailed Anchor Points (frame indices at 240fps)
 
@@ -203,6 +211,107 @@ ALIGN_VIDEO_TO_IMU(video_path, csv_path, obstacle_type):
 
     return best_offset
 ```
+
+---
+
+## Run 2: Re-alignment Using Apex Dip Anchor
+
+### Motivation
+
+Three corrections to the Run 1 methodology were identified (documented in `corrections.md`):
+
+1. **Activity onset can precede the dog entering the visible frame** — the dog may be moving (generating IMU signal) before it appears on camera.
+2. **Jump on/off peaks are not necessarily the largest peaks** — approach strides can sometimes produce larger accelerometer peaks than the aframe impacts themselves.
+3. **The apex dip is the most reliable anchor** — the lowest acceleration dip surrounded by larger periodic peaks on both sides corresponds to the dog crossing the aframe apex in a brief near-free-flight phase. This maps unambiguously to the visual event of the dog being at the apex, mid-air (see `Examples/Examples-Aframe/In Jump over Aframe apex.png`).
+
+### Approach
+
+1. **Trimmed IMU data** to the activity region using master alignment indices from `FIXEDMasterAlignments/Arya_clean_master.csv` via `trim_imu.py`. Formula: `offset = Offset - Anchor_Offset`, `idx_start = span_start + offset`, `idx_end = span_end + offset`.
+
+2. **Ran peak detection** (`imu_peak_detection.py`) on trimmed CSVs to identify the full peak structure. Each rep showed the same pattern:
+   - Approach strides (~240-250ms spacing, ~4.0 Hz galloping)
+   - Jump-on cluster (1-2 large peaks)
+   - **Apex gap** (~1.1-1.4s of low activity)
+   - Jump-off cluster (1-2 large peaks)
+   - Post-aframe strides
+
+3. **Found the apex dip** — the minimum filtered acceleration value within the gap between the jump-on and jump-off clusters:
+
+   | Rep | Gap (trimmed time) | Apex dip (trimmed) | Apex dip (original) | Filtered value |
+   |-----|--------------------|--------------------|---------------------|----------------|
+   | Aframe_2 | 1.575 – 2.793s | 2.415s | **8.147s** (8147ms) | -1.14 |
+   | Aframe_3 | 1.588 – 2.958s | 2.029s | **5.640s** (5640ms) | -0.82 |
+   | Aframe_4 | 1.776 – 2.836s | 2.439s | **9.004s** (9004ms) | -0.96 |
+
+   Conversion: `original_time = trimmed_time + trim_time_offset` where trim_time_offset is 5.732s (rep 2), 3.611s (rep 3), 6.565s (rep 4).
+
+4. **Coarse apex sweep** — for each rep, swept offsets in 500ms steps such that the IMU cursor lands on the apex dip while varying the video frame. Identified the range where the dog is visually on or near the aframe apex.
+
+5. **Fine apex sweep (100ms steps)** — narrowed to the candidate range for each rep.
+
+6. **Ultra-fine apex sweep (50ms steps)** — final refinement around the best candidates. At each offset, checked whether the dog's pose matched the reference apex image (body horizontal at the top of the A-frame, close to mid-air).
+
+### Fine sweep analysis
+
+**Aframe_2** (apex dip at IMU 8147ms, `video_time = 8147 - offset`):
+
+| Offset | Video time | Dog position | Assessment |
+|--------|-----------|--------------|------------|
+| +2650 | 5497ms | Descending downslope | Past apex |
+| +2700 | 5447ms | At/just past apex, front legs reaching down | Slightly past |
+| **+2750** | **5397ms** | **Body horizontal at apex top** | **Best match** |
+| +2800 | 5347ms | Near apex, body slightly angled up | Approaching |
+| +2850 | 5297ms | On upslope, still climbing | Before apex |
+
+**Aframe_3** (apex dip at IMU 5640ms, `video_time = 5640 - offset`):
+
+| Offset | Video time | Dog position | Assessment |
+|--------|-----------|--------------|------------|
+| +950 | 4690ms | Past apex, on downslope | Past apex |
+| +1000 | 4640ms | Near apex, transitioning over | Close |
+| **+1050** | **4590ms** | **Body horizontal at apex top** | **Best match** |
+| +1100 | 4540ms | Near top, body slightly angled up | Approaching |
+| +1150 | 4490ms | On upslope approaching top | Before apex |
+
+**Aframe_4** (apex dip at IMU 9004ms, `video_time = 9004 - offset`):
+
+| Offset | Video time | Dog position | Assessment |
+|--------|-----------|--------------|------------|
+| +4350 | 4654ms | Past apex, on downslope | Past apex |
+| +4400 | 4604ms | Near apex, just past | Slightly past |
+| +4450 | 4554ms | At/near apex | Close second |
+| **+4500** | **4504ms** | **Body horizontal at apex** | **Best match** |
+| +4550 | 4454ms | On upslope near top | Approaching |
+| +4600 | 4404ms | On upslope, still climbing | Before apex |
+
+### Comparison with Run 1
+
+| Rep | Run 1 offset (jump-on peak) | Run 2 offset (apex dip) | Change |
+|-----|----------------------------|------------------------|--------|
+| Aframe_2 | +2500ms | **+2750ms** | +250ms |
+| Aframe_3 | +1200ms | **+1050ms** | -150ms |
+| Aframe_4 | +4200ms | **+4500ms** | +300ms |
+
+Changes are in the 150-300ms range. The apex dip anchor is expected to be more reliable because:
+- The apex dip maps to a single, unambiguous visual event (dog at apex, mid-air)
+- Per correction #2, the biggest peak may not always be the jump-on — approach strides can be larger
+- The apex dip is structurally isolated (the only deep minimum between the two main peak clusters)
+
+### Confidence
+
+| Rep | Confidence | Reasoning |
+|-----|-----------|-----------|
+| Aframe_2 | **High** | Clear progression across 50ms steps, apex pose matches reference image, ±50ms precision |
+| Aframe_3 | **High** | Clear progression, apex pose identifiable, ±50ms precision |
+| Aframe_4 | **Medium-High** | Clear apex match at +4500, but jump-off peak maps to 5683ms — past the video end (5304ms), so the full aframe sequence cannot be cross-verified from the downslope side |
+
+### Screenshots
+
+| Directory | Contents |
+|-----------|----------|
+| `alignment_screenshots/Aframe_{2,3,4}_apex_sweep/` | Coarse apex sweeps (500ms steps) |
+| `alignment_screenshots/Aframe_{2,3,4}_apex_fine/` | Fine apex sweeps (100ms steps) |
+| `alignment_screenshots/Aframe_{2,3,4}_apex_fine50/` | Ultra-fine apex sweeps (50ms steps) |
 
 ---
 
