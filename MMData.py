@@ -353,10 +353,11 @@ class SpectrogramCanvas(QGraphicsView):
                  self.centerOn(x, self.scene.height()/2)
 
 class SyncPlayer(QMainWindow):
-    def __init__(self):
+    def __init__(self, prefer_trimmed=False):
         super().__init__()
         self.setWindowTitle("Dog Agility Sync Tool")
         self.setStyleSheet(STYLE_SHEET)
+        self.prefer_trimmed = prefer_trimmed
 
         self.cap = None
         self.is_playing = False
@@ -593,7 +594,7 @@ class SyncPlayer(QMainWindow):
     def load_file(self, i):
         self.clear_all()
         dir_path = self.dirs[i]
-        v, c = find_video_csv_pair(dir_path)
+        v, c = find_video_csv_pair(dir_path, prefer_trimmed=self.prefer_trimmed)
 
         # Update tooltips based on file name/path
         obs_type = self.detect_obstacle_type(dir_path)
@@ -882,4 +883,10 @@ def batch_screenshots(data_dir, seek_offset_pairs, output_dir):
 
 
 if __name__ == '__main__':
-    app = QApplication(sys.argv); player = SyncPlayer(); player.show(); sys.exit(app.exec_())
+    prefer_trimmed = '--trimmed' in sys.argv
+    if prefer_trimmed:
+        sys.argv.remove('--trimmed')
+    app = QApplication(sys.argv)
+    player = SyncPlayer(prefer_trimmed=prefer_trimmed)
+    player.show()
+    sys.exit(app.exec_())

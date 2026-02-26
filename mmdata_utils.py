@@ -9,7 +9,7 @@ except ImportError:
         print("Error: Could not import VideoFileClip from moviepy or moviepy.editor")
         VideoFileClip = None
 
-def find_video_csv_pair(directory):
+def find_video_csv_pair(directory, prefer_trimmed=False):
     video_file = None
     csv_file = None
     csv_candidates = []
@@ -20,9 +20,10 @@ def find_video_csv_pair(directory):
                 video_file = full_path
             elif item.lower().endswith('.csv') and item.lower() != 'sync_log.csv':
                 csv_candidates.append(full_path)
-    # Prefer _cleaned.csv over _trimmed.csv or other variants
+    # Prefer _trimmed.csv or _cleaned.csv based on flag
+    preferred = '_trimmed.csv' if prefer_trimmed else '_cleaned.csv'
     for c in csv_candidates:
-        if '_cleaned.csv' in c:
+        if preferred in c:
             csv_file = c
             break
     if csv_file is None and csv_candidates:
