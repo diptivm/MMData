@@ -866,9 +866,9 @@ def capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_pat
     return True
 
 
-def batch_screenshots(data_dir, seek_offset_pairs, output_dir):
+def batch_screenshots(data_dir, seek_offset_pairs, output_dir, prefer_trimmed=False):
     """Batch-generate composite screenshots for a list of (seek_ms, offset_ms) pairs."""
-    video_path, csv_path = find_video_csv_pair(data_dir)
+    video_path, csv_path = find_video_csv_pair(data_dir, prefer_trimmed=prefer_trimmed)
     if not video_path or not csv_path:
         print(f"Error: Could not find video/CSV pair in {data_dir}")
         return
