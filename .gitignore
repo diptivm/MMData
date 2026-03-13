@@ -206,3 +206,16 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 .DS_Store
+
+# Audio files
+*.wav
+
+# Data/output folders
+720sync/
+Arya Aframe/
+Arya_Flat/
+Arya_Teeter/
+FIXEDMasterAlignments/
+
+# Docs
+find_apex_aframe_Derby.md
