@@ -387,6 +387,10 @@ class SyncPlayer(QMainWindow):
         dir_btn.clicked.connect(self.choose_directory)
         dir_btn.setFixedWidth(140)
 
+        single_btn = QPushButton("📁 Open Single Folder")
+        single_btn.clicked.connect(self.choose_single_folder)
+        single_btn.setFixedWidth(160)
+
         self.file_lbl = QLabel("No File Loaded")
         self.file_lbl.setStyleSheet("font-size: 16px; color: #ffffff;")
 
@@ -396,6 +400,7 @@ class SyncPlayer(QMainWindow):
         self.next_btn.setEnabled(False)
 
         toolbar.addWidget(dir_btn)
+        toolbar.addWidget(single_btn)
         toolbar.addWidget(self.file_lbl)
         toolbar.addStretch()
         toolbar.addWidget(self.next_btn)
@@ -574,6 +579,14 @@ class SyncPlayer(QMainWindow):
                 self.idx = 0
                 self.load_file(0)
                 self.next_btn.setEnabled(len(self.dirs) > 1)
+
+    def choose_single_folder(self):
+        p = QFileDialog.getExistingDirectory(self, "Select Folder with Video + IMU")
+        if p:
+            self.dirs = [p]
+            self.idx = 0
+            self.load_file(0)
+            self.next_btn.setEnabled(False)
 
     def detect_obstacle_type(self, path):
         path_lower = path.lower()

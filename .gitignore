@@ -210,7 +210,19 @@ __marimo__/
 # Audio files
 *.wav
 
+# Images
+*.png
+*.jpg
+*.jpeg
+
+# But track images in Examples/ (temporarily disabled)
+#!Examples/**/*.png
+#!Examples/**/*.jpg
+#!Examples/**/*.jpeg
+
 # Data/output folders
+tmp/
+pizza_jump_frames/
 720sync/
 Arya Aframe/
 Arya_Flat/

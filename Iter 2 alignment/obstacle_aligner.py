@@ -6,11 +6,21 @@ and implements its own align() method using obstacle-specific heuristics.
 """
 
 import os
+import sys
 from abc import ABC, abstractmethod
 
 import cv2
 import numpy as np
 import pandas as pd
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(_HERE)
+for _extra_path in (
+    os.path.join(_ROOT, 'Tools'),
+    os.path.join(_ROOT, 'MMData Tools'),
+):
+    if _extra_path not in sys.path:
+        sys.path.insert(0, _extra_path)
 
 from preprocessing import preprocess_imu
 from mmdata_utils import find_video_csv_pair
@@ -28,8 +38,12 @@ class ObstacleAligner(ABC):
         If True, prefer *_trimmed.csv over *_cleaned.csv.
     """
 
-    TRIM_TIMES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                  'imu_trim_times.csv')
+    _HERE = os.path.dirname(os.path.abspath(__file__))
+    TRIM_TIMES_CSV = (
+        os.path.join(_HERE, 'imu_trim_times.csv')
+        if os.path.exists(os.path.join(_HERE, 'imu_trim_times.csv'))
+        else os.path.join(_HERE, '..', 'Tools', 'imu_trim_times.csv')
+    )
 
     def __init__(self, data_dir, prefer_trimmed=False):
         self.data_dir = data_dir
@@ -45,7 +59,21 @@ class ObstacleAligner(ABC):
         self.using_trimmed = '_trimmed.csv' in csv_path
 
         # Preprocess IMU
-        self.df = preprocess_imu(csv_path)
+        try:
+            self.df = preprocess_imu(csv_path)
+        except ValueError:
+            fallback_csv = None
+            if self.using_trimmed:
+                candidate = csv_path.replace('_trimmed.csv', '_cleaned.csv')
+                if candidate != csv_path and os.path.exists(candidate):
+                    fallback_csv = candidate
+            if fallback_csv is None:
+                raise
+
+            self.csv_path = fallback_csv
+            self.using_trimmed = False
+            self.df = preprocess_imu(fallback_csv)
+
         self.fs = self.df.attrs['fs']
 
         # Trim offset: time (s) from original IMU start to trimmed start
@@ -95,4 +123,3 @@ class ObstacleAligner(ABC):
     def imu_time_at(self, video_ms, offset_ms):
         """Return the IMU time (s) corresponding to a video time + offset."""
         return (video_ms + offset_ms) / 1000.0
-
