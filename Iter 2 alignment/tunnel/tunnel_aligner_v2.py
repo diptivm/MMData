@@ -1,31 +1,39 @@
 """
-Flat-specific video-to-IMU alignment.
+Tunnel-specific video-to-IMU alignment, V2.
 
 Heuristic: the dog's motion onset frame (first directed forward locomotion)
 corresponds to the IMU trim start time. No IMU peak detection is performed —
 the offset is computed directly from the known onset frame and trim offset.
+
+This replaces the V1 approach of matching the first-leap frame to the first
+significant IMU stride peak.
 """
 
 import os
+import sys
 
 import pandas as pd
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_PARENT = os.path.dirname(_HERE)
+if _PARENT not in sys.path:
+    sys.path.insert(0, _PARENT)
+
 from obstacle_aligner import ObstacleAligner
 
-MOTION_ONSET_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                'Flat Motion Onset Frames.csv')
+MOTION_ONSET_CSV = os.path.join(_HERE, 'Tunnel Motion Onset Frames.csv')
 
 
-class FlatAligner(ObstacleAligner):
-    """Align a flat repetition using the motion-onset-to-trim-start heuristic.
+class TunnelAlignerV2(ObstacleAligner):
+    """Align a tunnel repetition using the motion-onset-to-trim-start heuristic.
 
     Parameters
     ----------
     data_dir : str
-        Path to a repetition folder (e.g. 720sync/Arya_Flat_1/).
+        Path to a repetition folder (e.g. 720sync/Arya_Tunnel_1/).
     motion_onset_frame : int or None
         Video frame number where the dog begins directed forward locomotion.
-        If None, attempts to read from Flat Motion Onset Frames.csv.
+        If None, attempts to read from Tunnel Motion Onset Frames.csv.
     prefer_trimmed : bool
         If True, prefer *_trimmed.csv over *_cleaned.csv.
     """
@@ -35,7 +43,7 @@ class FlatAligner(ObstacleAligner):
         self.motion_onset_frame = motion_onset_frame or self._detect_motion_onset_frame()
 
     def _detect_motion_onset_frame(self):
-        """Look up the motion onset frame from Flat Motion Onset Frames.csv."""
+        """Look up the motion onset frame from Tunnel Motion Onset Frames.csv."""
         if not os.path.exists(MOTION_ONSET_CSV):
             return None
         df = pd.read_csv(MOTION_ONSET_CSV)
@@ -68,7 +76,7 @@ class FlatAligner(ObstacleAligner):
             raise ValueError(
                 f"No motion onset frame for {self.rep_name}. "
                 "Provide motion_onset_frame or add an entry to "
-                "Flat Motion Onset Frames.csv."
+                "Tunnel Motion Onset Frames.csv."
             )
 
         onset_video_ms = self.frame_to_ms(self.motion_onset_frame)
@@ -89,12 +97,12 @@ if __name__ == '__main__':
     import sys
 
     if len(sys.argv) < 2:
-        print("Usage: python flat_aligner.py <data_dir> [motion_onset_frame]")
+        print("Usage: python tunnel_aligner_v2.py <data_dir> [motion_onset_frame]")
         sys.exit(1)
 
     data_dir = sys.argv[1]
     onset = int(sys.argv[2]) if len(sys.argv) > 2 else None
-    aligner = FlatAligner(data_dir, motion_onset_frame=onset)
+    aligner = TunnelAlignerV2(data_dir, motion_onset_frame=onset)
     result = aligner.align()
 
     print(f"\n{aligner.rep_name}")

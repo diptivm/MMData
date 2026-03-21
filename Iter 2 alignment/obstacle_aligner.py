@@ -16,6 +16,7 @@ import pandas as pd
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
 for _extra_path in (
+    _ROOT,
     os.path.join(_ROOT, 'Tools'),
     os.path.join(_ROOT, 'MMData Tools'),
 ):

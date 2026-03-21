@@ -21,10 +21,18 @@ Algorithm
 """
 
 import argparse
+import os
 import sys
 
 import numpy as np
 from scipy.signal import find_peaks, peak_prominences
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_PARENT = os.path.dirname(_HERE)
+_ROOT = os.path.dirname(_PARENT)
+for _extra_path in (_ROOT, _PARENT, os.path.join(_ROOT, 'Tools'), os.path.join(_ROOT, 'MMData Tools')):
+    if _extra_path not in sys.path:
+        sys.path.insert(0, _extra_path)
 
 from preprocessing import preprocess_imu
 

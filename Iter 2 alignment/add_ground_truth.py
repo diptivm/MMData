@@ -34,9 +34,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GT_DIR = os.path.join(HERE, '..', 'Ground Truth Manual Alignments')
 
 ANCHORS_CSV = {
-    'tunnel': os.path.join(HERE, 'Tunnel Motion Onset Frames.csv'),
-    'flat':   os.path.join(HERE, 'Flat Motion Onset Frames.csv'),
-    'aframe': os.path.join(HERE, 'Aframe Apex Frames.csv'),
+    'tunnel': os.path.join(HERE, 'tunnel', 'Tunnel Motion Onset Frames.csv'),
+    'flat':   os.path.join(HERE, 'flat', 'Flat Motion Onset Frames.csv'),
+    'aframe': os.path.join(HERE, 'aframe', 'Aframe Apex Frames.csv'),
 }
 
 

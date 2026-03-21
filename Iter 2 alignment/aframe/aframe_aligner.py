@@ -10,15 +10,20 @@ the two largest peaks.
 """
 
 import os
+import sys
 
 import numpy as np
 import pandas as pd
 from scipy.signal import find_peaks
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_PARENT = os.path.dirname(_HERE)
+if _PARENT not in sys.path:
+    sys.path.insert(0, _PARENT)
+
 from obstacle_aligner import ObstacleAligner
 
-APEX_FRAMES_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                               'Aframe Apex Frames.csv')
+APEX_FRAMES_CSV = os.path.join(_HERE, 'Aframe Apex Frames.csv')
 
 
 class AframeAligner(ObstacleAligner):

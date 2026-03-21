@@ -21,14 +21,21 @@ Two strategies are supported:
 """
 
 import json
+import os
+import sys
 
 import numpy as np
 from scipy.signal import find_peaks
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_PARENT = os.path.dirname(_HERE)
+if _PARENT not in sys.path:
+    sys.path.insert(0, _PARENT)
+
 from obstacle_aligner import ObstacleAligner
 
 
-KNOWN_SMALL_DOGS = {"Arya", "Vivi"}
+KNOWN_SMALL_DOGS = {"Arya", "Vivi", "Chester", "Delta", "Jyn", "Kahlua"}
 KNOWN_LARGE_DOGS = {"Sass", "Tigger", "Zazu"}
 
 

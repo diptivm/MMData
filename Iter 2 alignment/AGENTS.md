@@ -1,4 +1,4 @@
-This file provides guidance to Gemini when working with code in this repository.
+This file provides guidance to Codex when working with code in this repository.
 
 ## Project Overview
 Tool for automated time-synchronization of video to IMU sensor data for dog agility sport recordings.

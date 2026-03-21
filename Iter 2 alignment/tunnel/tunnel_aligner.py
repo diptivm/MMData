@@ -8,15 +8,20 @@ matches it to the known first-leap frame from the video.
 """
 
 import os
+import sys
 
 import numpy as np
 import pandas as pd
 from scipy.signal import find_peaks, peak_prominences
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_PARENT = os.path.dirname(_HERE)
+if _PARENT not in sys.path:
+    sys.path.insert(0, _PARENT)
+
 from obstacle_aligner import ObstacleAligner
 
-FIRST_LEAP_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              'Tunnel First Leap Frames.csv')
+FIRST_LEAP_CSV = os.path.join(_HERE, 'Tunnel First Leap Frames.csv')
 
 
 def find_first_significant_peak(signal, fs, min_stride_hz=2.0, max_stride_hz=12.0,
