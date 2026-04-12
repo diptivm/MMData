@@ -67,10 +67,31 @@ This anchor is usually close to the point where the teeter has just bottomed out
 8. Use frames 1-3 only as context, not as alignment anchors.
 They define the approach to the post-tilt region and help avoid choosing a frame from too early in the teeter cycle.
 
+9. Large dogs may dwell at the bottom of the teeter before stepping off.
+The `lowest point after tilt` anchor may not be the lowest point of the head on the teeter itself, but rather the lowest point of the head/neck after the dog has committed to leaving. If the dog dwells at the bottom, the step-off frame and lowest neck height may occur much later than the initial lowest-on-teeter moment.
+
+10. Large dogs sometimes lower their head while still on the teeter base.
+This head-dip can look like a post-tilt anchor but is actually a pre-exit posture. The true anchor should capture the lowest neck point closer to when the dog actually steps off or has just stepped off.
+
 Reference corrections learned from reviewed reps:
 
+Small dogs:
 - `Vivi_Teeter_1`: the original 3 anchors were too early; a better sequence is around `1940, 1990, 2020`.
 - `Vivi_Teeter_2`: a better sequence is around `1110, 1140, 1190`.
+- `Arya_Teeter_2`: original video anchors much too early. Corrected: `[2390, 2410, 2440]`.
 - `Arya_Teeter_3`: the earlier sequence was too early; a better sequence is around `2060, 2090, 2120`.
-- `Arya_Teeter_5`: the later jump-off region is the correct one; a better sequence is around `500, 530, 560`.
-- `Sass_Teeter_1`: an apparent earlier jump-off region was a false start; the true large-dog post-tilt region is later, around the `lowest point after tilt` anchor at frame `2310`.
+- `Arya_Teeter_5`: the later jump-off region is the correct one; a better sequence is around `500, 530, 560`. Original was much too early; corrected: `[2980, 3000, 3020]` (note: the `500, 530, 560` reference above was from an earlier correction round; `2980, 3000, 3020` is the final verified correction).
+
+Large dogs:
+- `Sass_Teeter_1`: an apparent earlier jump-off region was a false start; dog lowers head while at teeter base. Corrected `lowest point after tilt` anchor: `2230`.
+- `Sass_Teeter_2`: original video frame too early. Corrected: `1930`.
+- `Sass_Teeter_3`: original video frame too early. Corrected: `1600`.
+- `Sass_Teeter_4`: dog lowers head while at teeter base; lowest height around frame `1940`. Corrected: `1940`.
+- `Tigger_Teeter_1`: dog dwells on teeter then jumps off later. Corrected: `2060`.
+- `Tigger_Teeter_2`: slightly too early. Corrected: `1650`.
+- `Tigger_Teeter_3`: close as-is.
+- `Tigger_Teeter_4`: close as-is; pressure trough detected slightly late.
+- `Zazu_Teeter_1`: close as-is.
+- `Zazu_Teeter_2`: close as-is.
+- `Zazu_Teeter_3`: video frame much too early. Corrected: `2070`.
+- `Zazu_Teeter_4`: dog dwells at bottom; step-off frame is `1930`, lowest neck height around `1990`. Corrected: `1990`.

@@ -198,6 +198,19 @@ class MatplotlibCanvas(FigureCanvas):
         self.point_marker.set_data([], [])
         self.draw()
 
+    def _on_legend_pick(self, event):
+        """Toggle visibility of a plot line when its legend entry is clicked."""
+        legend_item = event.artist
+        if legend_item not in self._legend_to_lines:
+            return
+        lines = self._legend_to_lines[legend_item]
+        for line in lines:
+            vis = not line.get_visible()
+            line.set_visible(vis)
+        # Dim the legend text/marker when hidden
+        legend_item.set_alpha(1.0 if lines[0].get_visible() else 0.3)
+        self.draw()
+
     def update_data(self, df):
         self.df = df
         mag = np.sqrt(df['Ax']**2 + df['Ay']**2 + df['Az']**2)
@@ -210,15 +223,16 @@ class MatplotlibCanvas(FigureCanvas):
         self.df['Gmag_F'] = apply_lowpass(gmag, 5.0, fs)
         self.ax.clear()
         self.ax.set_facecolor('#1e1e1e')
-        self.ax.set_facecolor('#1e1e1e')
-        self.ax.plot(df['Relative_Time_s'], mag, color='#80deea', lw=0.8, alpha=0.3)
-        self.ax.plot(df['Relative_Time_s'], self.df['Amag_F'], color='#00bcd4', lw=1.5, label='Accel (5Hz)')
+        # Plot raw and smoothed signals, keeping references for toggle
+        accel_raw, = self.ax.plot(df['Relative_Time_s'], mag, color='#80deea', lw=0.8, alpha=0.3, label='Accel (raw)')
+        accel_smooth, = self.ax.plot(df['Relative_Time_s'], self.df['Amag_F'], color='#00bcd4', lw=1.5, label='Accel (5Hz)')
+        pressure_line = None
         if 'Pressure' in df.columns:
             p = apply_lowpass(df['Pressure'].values, 2.0, fs)
             p_s = (p - p.min()) / (p.max() - p.min()) * mag.max() if p.max() > p.min() else p
-            self.ax.plot(df['Relative_Time_s'], p_s, color='#ffb74d', lw=1.2, alpha=0.7, label='Pressure')
-        self.ax.plot(df['Relative_Time_s'], gmag, color='#f069ab', lw=0.8, alpha=0.3)
-        self.ax.plot(df['Relative_Time_s'], self.df['Gmag_F'], color='#69f0ae', lw=1.5, label='Gyro (5Hz)')
+            pressure_line, = self.ax.plot(df['Relative_Time_s'], p_s, color='#ffb74d', lw=1.2, alpha=0.7, label='Pressure')
+        gyro_raw, = self.ax.plot(df['Relative_Time_s'], gmag, color='#f069ab', lw=0.8, alpha=0.3, label='Gyro (raw)')
+        gyro_smooth, = self.ax.plot(df['Relative_Time_s'], self.df['Gmag_F'], color='#69f0ae', lw=1.5, label='Gyro (5Hz)')
         self.ax.tick_params(colors='#e0e0e0')
         self.ax.xaxis.label.set_color('#e0e0e0')
         self.ax.yaxis.label.set_color('#e0e0e0')
@@ -226,7 +240,27 @@ class MatplotlibCanvas(FigureCanvas):
             spine.set_color('#555555')
         self.ax.grid(True, ls='--', alpha=0.2, color='#555555')
         self.reset_marker_objects()
-        self.ax.legend(fontsize=7, loc='upper left', framealpha=0.2, facecolor='#2b2b2b', edgecolor='#555555', labelcolor='white')
+        legend = self.ax.legend(fontsize=7, loc='upper left', framealpha=0.2, facecolor='#2b2b2b', edgecolor='#555555', labelcolor='white')
+
+        # Build mapping from legend entries to plot lines for click-to-toggle
+        self._legend_to_lines = {}
+        # legend.get_lines() returns the line markers in the legend; legend.get_texts() the labels
+        # Map each legend entry to the corresponding plot line(s)
+        plot_lines = [accel_raw, accel_smooth]
+        if pressure_line:
+            plot_lines.append(pressure_line)
+        plot_lines.extend([gyro_raw, gyro_smooth])
+        for legend_line, plot_line in zip(legend.get_lines(), plot_lines):
+            legend_line.set_picker(8)  # 8pt tolerance for clicking
+            self._legend_to_lines[legend_line] = [plot_line]
+
+        # Connect pick event (disconnect any prior connection first)
+        try:
+            self.figure.canvas.mpl_disconnect(self._pick_cid)
+        except AttributeError:
+            pass
+        self._pick_cid = self.figure.canvas.mpl_connect('pick_event', self._on_legend_pick)
+
         self.draw()
 
     def set_marker(self, key, time_ms, offset_ms):
@@ -452,8 +486,33 @@ class SyncPlayer(QMainWindow):
         row_play.addWidget(self.play_btn)
         row_play.addWidget(self.speed_combo)
         row_play.addSpacing(20)
+
+        step_btn_style = "font-size: 12px; padding: 2px 6px; min-height: 20px; min-width: 30px;"
+
+        # Offset: << < [slider] > >> [input] ms
+        self.off_back50 = QPushButton("<<")
+        self.off_back50.setStyleSheet(step_btn_style)
+        self.off_back50.setToolTip("Offset -50ms (Shift+J)")
+        self.off_back50.clicked.connect(lambda: self._adjust_offset(-50))
+        self.off_back5 = QPushButton("<")
+        self.off_back5.setStyleSheet(step_btn_style)
+        self.off_back5.setToolTip("Offset -5ms (J)")
+        self.off_back5.clicked.connect(lambda: self._adjust_offset(-5))
+        self.off_fwd5 = QPushButton(">")
+        self.off_fwd5.setStyleSheet(step_btn_style)
+        self.off_fwd5.setToolTip("Offset +5ms (K)")
+        self.off_fwd5.clicked.connect(lambda: self._adjust_offset(5))
+        self.off_fwd50 = QPushButton(">>")
+        self.off_fwd50.setStyleSheet(step_btn_style)
+        self.off_fwd50.setToolTip("Offset +50ms (Shift+K)")
+        self.off_fwd50.clicked.connect(lambda: self._adjust_offset(50))
+
         row_play.addWidget(QLabel("Sync Offset:"))
+        row_play.addWidget(self.off_back50)
+        row_play.addWidget(self.off_back5)
         row_play.addWidget(self.offset_slider)
+        row_play.addWidget(self.off_fwd5)
+        row_play.addWidget(self.off_fwd50)
         self.offset_input = QLineEdit("0")
         self.offset_input.setFixedWidth(90)
         self.offset_input.setStyleSheet("color: #00bcd4; font-size: 14px; background-color: #3c3f41; border: 1px solid #555555; border-radius: 4px; padding: 2px 4px;")
@@ -465,13 +524,36 @@ class SyncPlayer(QMainWindow):
 
         # Row 1b: Video Seek (ms) & IMU Time
         row_seek = QHBoxLayout()
+
+        # Seek: << < [input] > >> | IMU Time:
+        self.seek_back50 = QPushButton("<<")
+        self.seek_back50.setStyleSheet(step_btn_style)
+        self.seek_back50.setToolTip("Seek -50ms (Shift+Left)")
+        self.seek_back50.clicked.connect(lambda: self._adjust_seek(-50))
+        self.seek_back5 = QPushButton("<")
+        self.seek_back5.setStyleSheet(step_btn_style)
+        self.seek_back5.setToolTip("Seek -5ms (Left)")
+        self.seek_back5.clicked.connect(lambda: self._adjust_seek(-5))
+        self.seek_fwd5 = QPushButton(">")
+        self.seek_fwd5.setStyleSheet(step_btn_style)
+        self.seek_fwd5.setToolTip("Seek +5ms (Right)")
+        self.seek_fwd5.clicked.connect(lambda: self._adjust_seek(5))
+        self.seek_fwd50 = QPushButton(">>")
+        self.seek_fwd50.setStyleSheet(step_btn_style)
+        self.seek_fwd50.setToolTip("Seek +50ms (Shift+Right)")
+        self.seek_fwd50.clicked.connect(lambda: self._adjust_seek(50))
+
         row_seek.addWidget(QLabel("Video Seek (ms):"))
+        row_seek.addWidget(self.seek_back50)
+        row_seek.addWidget(self.seek_back5)
         self.seek_input = QLineEdit("0")
         self.seek_input.setFixedWidth(100)
         self.seek_input.setStyleSheet("color: #ffffff; background-color: #3c3f41; border: 1px solid #555555; border-radius: 4px; padding: 2px 4px;")
         self.seek_input.setAlignment(Qt.AlignRight)
         self.seek_input.returnPressed.connect(self.apply_seek_input)
         row_seek.addWidget(self.seek_input)
+        row_seek.addWidget(self.seek_fwd5)
+        row_seek.addWidget(self.seek_fwd50)
         row_seek.addSpacing(30)
         row_seek.addWidget(QLabel("IMU Time:"))
         self.imu_time_lbl = QLabel("0 ms")
@@ -534,6 +616,9 @@ class SyncPlayer(QMainWindow):
         # Enforce initial visibility state
         self.toggle_spectrogram()
 
+        # Install event filter so key shortcuts work regardless of which widget has focus
+        QApplication.instance().installEventFilter(self)
+
     def _load_master_alignments(self):
         """Load master alignments CSV into a dict keyed by Repetition name.
         Computes idx_start/idx_end from Offset, Anchor_Offset, span_start, span_end."""
@@ -580,13 +665,39 @@ class SyncPlayer(QMainWindow):
                 self.load_file(0)
                 self.next_btn.setEnabled(len(self.dirs) > 1)
 
+    def _find_sibling_reps(self, folder_path):
+        """Given a rep folder like .../Arya_Aframe_3, find all sibling rep folders
+        for the same dog-obstacle combo (Arya_Aframe_1, _2, _3, _4, ...) sorted by rep number."""
+        import re
+        basename = os.path.basename(folder_path)
+        parent = os.path.dirname(folder_path)
+        # Match pattern: Name_Obstacle_Number
+        m = re.match(r'^(.+_)(\d+)$', basename)
+        if not m:
+            return [folder_path]
+        prefix = m.group(1)  # e.g. "Arya_Aframe_"
+        siblings = []
+        for d in sorted(os.listdir(parent)):
+            full = os.path.join(parent, d)
+            if os.path.isdir(full) and d.startswith(prefix):
+                suffix = d[len(prefix):]
+                if suffix.isdigit():
+                    siblings.append((int(suffix), full))
+        siblings.sort(key=lambda x: x[0])
+        return [path for _, path in siblings]
+
     def choose_single_folder(self):
         p = QFileDialog.getExistingDirectory(self, "Select Folder with Video + IMU")
         if p:
-            self.dirs = [p]
-            self.idx = 0
-            self.load_file(0)
-            self.next_btn.setEnabled(False)
+            sibling_dirs = self._find_sibling_reps(p)
+            self.dirs = sibling_dirs
+            # Start at the folder the user actually selected
+            try:
+                self.idx = self.dirs.index(p)
+            except ValueError:
+                self.idx = 0
+            self.load_file(self.idx)
+            self.next_btn.setEnabled(self.idx < len(self.dirs) - 1)
 
     def detect_obstacle_type(self, path):
         path_lower = path.lower()
@@ -788,26 +899,82 @@ class SyncPlayer(QMainWindow):
 
     def next_file(self):
         if self.idx < len(self.dirs) - 1:
-            self.idx += 1; self.load_file(self.idx)
-        else:
-            QMessageBox.information(self, "Done", "All files in directory processed!")
+            self.idx += 1
+            self.load_file(self.idx)
+            self.next_btn.setEnabled(self.idx < len(self.dirs) - 1)
 
-    def keyPressEvent(self, e):
-        # Don't intercept keys when typing in an input field
-        focused = QApplication.focusWidget()
-        if isinstance(focused, QLineEdit):
-            super().keyPressEvent(e)
+    def _adjust_offset(self, delta_ms):
+        new_offset = self.offset_ms + delta_ms
+        slider_val = max(0, min(60000, new_offset + 30000))
+        self.offset_slider.setValue(slider_val)
+
+    def _adjust_seek(self, delta_ms):
+        if not self.cap:
             return
+        fps = self.cap.get(cv2.CAP_PROP_FPS)
+        if fps <= 0:
+            fps = 240.0
+        target_ms = max(0, self.video_time_ms + delta_ms)
+        # Snap to nearest integer frame
+        target_frame = round(target_ms * fps / 1000.0)
+        target_frame = max(0, min(target_frame, int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)) - 1))
+        self.cap.set(cv2.CAP_PROP_POS_FRAMES, target_frame)
+        ret, frame = self.cap.read()
+        if ret:
+            self.video_time_ms = int(self.cap.get(cv2.CAP_PROP_POS_MSEC))
+            self.time_slider.setValue(int(self.cap.get(cv2.CAP_PROP_POS_FRAMES)))
+            self.audio_player.setPosition(self.video_time_ms)
+            self.display_img(frame)
+            self.plot.update_cursor(self.video_time_ms, self.offset_ms)
+            self.spectrogram.update_cursor(self.video_time_ms)
+            self.seek_input.setText(str(self.video_time_ms))
+            self.update_imu_time_display()
+
+    # Keys that are always intercepted as shortcuts, even when a QLineEdit has focus
+    SHORTCUT_KEYS = {
+        Qt.Key_Space, Qt.Key_S, Qt.Key_D, Qt.Key_F, Qt.Key_G,
+        Qt.Key_J, Qt.Key_K, Qt.Key_Left, Qt.Key_Right,
+    }
+
+    def eventFilter(self, obj, event):
+        from PyQt5.QtCore import QEvent
+        if event.type() == QEvent.KeyPress:
+            key = event.key()
+            focused = QApplication.focusWidget()
+            # If a QLineEdit has focus, only intercept our shortcut keys
+            # (let Return, digits, backspace etc. go to the text field)
+            if isinstance(focused, QLineEdit):
+                if key in self.SHORTCUT_KEYS:
+                    # Clear focus from the text field so the char doesn't get typed
+                    focused.clearFocus()
+                    self._handle_key(event)
+                    return True
+                return False
+            if self._handle_key(event):
+                return True
+        return super().eventFilter(obj, event)
+
+    def _handle_key(self, e):
+        shift = bool(e.modifiers() & Qt.ShiftModifier)
         mapping = {
             Qt.Key_Space: self.toggle_play,
             Qt.Key_S: lambda: self.add_mark('stride_start'),
             Qt.Key_D: lambda: self.add_mark('obs_start'),
             Qt.Key_F: lambda: self.add_mark('obs_stop'),
             Qt.Key_G: lambda: self.add_mark('stride_stop'),
-            Qt.Key_Return: self.save_data
+            Qt.Key_J: lambda: (self.off_back50 if shift else self.off_back5).click(),
+            Qt.Key_K: lambda: (self.off_fwd50 if shift else self.off_fwd5).click(),
+            Qt.Key_Left: lambda: (self.seek_back50 if shift else self.seek_back5).click(),
+            Qt.Key_Right: lambda: (self.seek_fwd50 if shift else self.seek_fwd5).click(),
         }
-        if e.key() in mapping: mapping[e.key()]()
-        else: super().keyPressEvent(e)
+        if e.key() in mapping:
+            mapping[e.key()]()
+            return True
+        return False
+
+    def keyPressEvent(self, e):
+        if not self._handle_key(e):
+            super().keyPressEvent(e)
 
 def capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_path, window_s=5.0):
     """Render a composite screenshot (video frame + IMU plot) without GUI."""
