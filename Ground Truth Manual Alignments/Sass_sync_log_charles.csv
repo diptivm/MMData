@@ -1,8 +1,8 @@
 Timestamp,Directory,Offset_ms,Abnormal,stride_start_ms,obs_start_ms,obs_stop_ms,stride_stop_ms
-2026-03-12 10:33:56,Sass_Aframe_1,14896,False,,6641,9866,
+2026-03-12 10:33:56,Sass_Aframe_1,15045,False,,6641,9866,
 2026-03-12 10:38:43,Sass_Aframe_2,10597,False,,6191,9104,
 2026-03-12 10:40:37,Sass_Aframe_3,4090,False,,5775,8729,
-2026-03-12 10:42:36,Sass_Aframe_4,4090,False,,5091,8241,
+2026-03-12 10:42:36,Sass_Aframe_4,4183,False,,5091,8241,
 2026-03-12 10:45:08,Sass_Dogwalk_1,15970,False,,5529,9722,
 2026-03-12 10:46:56,Sass_Dogwalk_2,2239,False,,6066,10633,
 2026-03-12 10:49:38,Sass_Dogwalk_3,3015,False,,6233,10245,

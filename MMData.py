@@ -183,7 +183,7 @@ class MatplotlibCanvas(FigureCanvas):
         plt.tight_layout(pad=0.25)
 
     def reset_marker_objects(self):
-        self.point_marker, = self.ax.plot([], [], 'o', color='#ff5252', markersize=6, zorder=10)
+        self.point_marker = self.ax.axvline(x=0, color='#ff5252', lw=1.5, alpha=0, zorder=10)
         # Use 0 instead of np.nan to avoid singular matrix errors during transform
         self.m = {
             'stride_start': (self.ax.axvline(x=1, color='#448aff', ls='--', alpha=0), self.ax.text(0,0,'',color='#448aff',fontsize=8,fontweight='bold', alpha=0)),
@@ -195,7 +195,7 @@ class MatplotlibCanvas(FigureCanvas):
     def clear_markers(self):
         for line, label in self.m.values():
             line.set_xdata([np.nan]); line.set_alpha(0); label.set_alpha(0)
-        self.point_marker.set_data([], [])
+        self.point_marker.set_xdata([np.nan]); self.point_marker.set_alpha(0)
         self.draw()
 
     def _on_legend_pick(self, event):
@@ -215,24 +215,18 @@ class MatplotlibCanvas(FigureCanvas):
         self.df = df
         mag = np.sqrt(df['Ax']**2 + df['Ay']**2 + df['Az']**2)
         mag = (mag - np.mean(mag))/np.std(mag)
-        gmag = np.sqrt(df['Gx']**2 + df['Gy']**2 + df['Gz']**2)
-        gmag = (gmag - np.mean(gmag))/np.std(gmag)
         diffs = np.diff(df['Relative_Time_s'])
         fs = 1.0 / np.mean(diffs) if len(diffs) > 0 else 100.0
         self.df['Amag_F'] = apply_lowpass(mag, 5.0, fs)
-        self.df['Gmag_F'] = apply_lowpass(gmag, 5.0, fs)
         self.ax.clear()
         self.ax.set_facecolor('#1e1e1e')
-        # Plot raw and smoothed signals, keeping references for toggle
-        accel_raw, = self.ax.plot(df['Relative_Time_s'], mag, color='#80deea', lw=0.8, alpha=0.3, label='Accel (raw)')
+        # Plot filtered accel and pressure only
         accel_smooth, = self.ax.plot(df['Relative_Time_s'], self.df['Amag_F'], color='#00bcd4', lw=1.5, label='Accel (5Hz)')
         pressure_line = None
         if 'Pressure' in df.columns:
             p = apply_lowpass(df['Pressure'].values, 2.0, fs)
             p_s = (p - p.min()) / (p.max() - p.min()) * mag.max() if p.max() > p.min() else p
             pressure_line, = self.ax.plot(df['Relative_Time_s'], p_s, color='#ffb74d', lw=1.2, alpha=0.7, label='Pressure')
-        gyro_raw, = self.ax.plot(df['Relative_Time_s'], gmag, color='#f069ab', lw=0.8, alpha=0.3, label='Gyro (raw)')
-        gyro_smooth, = self.ax.plot(df['Relative_Time_s'], self.df['Gmag_F'], color='#69f0ae', lw=1.5, label='Gyro (5Hz)')
         self.ax.tick_params(colors='#e0e0e0')
         self.ax.xaxis.label.set_color('#e0e0e0')
         self.ax.yaxis.label.set_color('#e0e0e0')
@@ -244,12 +238,9 @@ class MatplotlibCanvas(FigureCanvas):
 
         # Build mapping from legend entries to plot lines for click-to-toggle
         self._legend_to_lines = {}
-        # legend.get_lines() returns the line markers in the legend; legend.get_texts() the labels
-        # Map each legend entry to the corresponding plot line(s)
-        plot_lines = [accel_raw, accel_smooth]
+        plot_lines = [accel_smooth]
         if pressure_line:
             plot_lines.append(pressure_line)
-        plot_lines.extend([gyro_raw, gyro_smooth])
         for legend_line, plot_line in zip(legend.get_lines(), plot_lines):
             legend_line.set_picker(8)  # 8pt tolerance for clicking
             self._legend_to_lines[legend_line] = [plot_line]
@@ -289,7 +280,8 @@ class MatplotlibCanvas(FigureCanvas):
     def update_cursor(self, t_ms, offset_ms):
         if self.df is None: return
         idx = find_closest_data_index(self.df, t_ms + offset_ms)
-        self.point_marker.set_data([self.df.loc[idx, 'Relative_Time_s']], [self.df.loc[idx, 'Amag_F']])
+        self.point_marker.set_xdata([self.df.loc[idx, 'Relative_Time_s']])
+        self.point_marker.set_alpha(1.0)
         self.draw()
 
 class SpectrogramCanvas(QGraphicsView):
@@ -828,7 +820,18 @@ class SyncPlayer(QMainWindow):
                 self.spectrogram.update_cursor(self.video_time_ms)
 
     def display_img(self, frame):
-        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        rgb = np.ascontiguousarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        # Overlay current frame number (cap.get returns the NEXT frame index, so subtract 1)
+        if self.cap:
+            frame_num = max(0, int(self.cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1)
+            text = f"Frame: {frame_num}"
+            font = cv2.FONT_HERSHEY_SIMPLEX
+            scale = 0.8
+            thickness = 2
+            (tw, th), baseline = cv2.getTextSize(text, font, scale, thickness)
+            x, y = 10, 10 + th
+            cv2.rectangle(rgb, (x - 5, y - th - 5), (x + tw + 5, y + baseline + 5), (0, 0, 0), -1)
+            cv2.putText(rgb, text, (x, y), font, scale, (255, 255, 255), thickness, cv2.LINE_AA)
         h, w, ch = rgb.shape
         qimg = QImage(rgb.data, w, h, ch*w, QImage.Format_RGB888)
         self.video_lbl.setPixmap(QPixmap.fromImage(qimg).scaled(self.video_lbl.size(), Qt.KeepAspectRatio))

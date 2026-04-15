@@ -12,11 +12,10 @@ Researchers have collected multimodal datasets containing:
 The fundamental problem is that these data streams lack precise temporal synchronization, making it impossible to correlate specific movements observed in video with corresponding sensor readings from the IMU collar.
 
 ## Technical Complications
-1. **Recording Protocol Variability**: Data collection involves multiple people manually starting/stopping different recording devices, introducing variable time offsets (±1-4 seconds)
+1. **Recording Protocol Variability**: Data collection involves multiple people manually starting/stopping different recording devices, introducing variable time offsets 
 2. **Extreme Motion Dynamics**: Dogs perform rapid, high-impact movements with significant acceleration changes that are difficult to track visually
 3. **Occlusion Issues**: Handlers frequently obstruct camera views of dogs during obstacle approaches
 4. **Scale Challenges**: Dogs appear relatively small in wide-angle shots needed to capture full obstacle courses
-5. **Multi-camera Complexity**: 2024 dataset includes four-camera setups with additional synchronization requirements
 
 ## Research Implications
 Without accurate synchronization:

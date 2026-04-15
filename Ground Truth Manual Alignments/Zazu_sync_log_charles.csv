@@ -1,6 +1,7 @@
 Timestamp,Directory,Offset_ms,Abnormal,stride_start_ms,obs_start_ms,obs_stop_ms,stride_stop_ms
+2026-03-11 11:28:18,Zazu_Aframe_1,7850,False,,5412,7820,
 2026-03-11 11:28:18,Zazu_Aframe_3,866,False,,5412,7820,
-2026-03-11 11:29:32,Zazu_Aframe_4,2776,False,,4141,6670,
+2026-03-11 11:29:32,Zazu_Aframe_4,3032,False,,4141,6670,
 2026-03-11 11:32:20,Zazu_Dogwalk_1,4448,False,,7466,11191,
 2026-03-11 11:33:21,Zazu_Dogwalk_2,687,False,,7070,10565,
 2026-03-11 11:34:48,Zazu_Dogwalk_3,1045,False,,5429,9037,

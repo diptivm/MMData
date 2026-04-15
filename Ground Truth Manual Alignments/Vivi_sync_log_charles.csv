@@ -1,6 +1,6 @@
 Timestamp,Directory,Offset_ms,Abnormal,stride_start_ms,obs_start_ms,obs_stop_ms,stride_stop_ms
-2026-03-11 16:17:13,Vivi_Aframe_1,2518,False,,4120,5975,
-2026-03-11 16:18:55,Vivi_Aframe_2,5050,False,,4475,6325,
+2026-03-11 16:17:13,Vivi_Aframe_1,2700,False,,4120,5975,
+2026-03-11 16:18:55,Vivi_Aframe_2,5115,False,,4475,6325,
 2026-03-11 16:22:10,Vivi_Aframe_3,8281,False,,4058,5979,
 2026-03-11 16:23:26,Vivi_Aframe_4,2275,False,,4566,7316,
 2026-03-11 16:24:19,Vivi_Aframe_5,1001,False,,4604,6732,
