@@ -211,8 +211,9 @@ class MatplotlibCanvas(FigureCanvas):
         legend_item.set_alpha(1.0 if lines[0].get_visible() else 0.3)
         self.draw()
 
-    def update_data(self, df):
+    def update_data(self, df, show_all=False):
         self.df = df
+        self.show_all = show_all
         mag = np.sqrt(df['Ax']**2 + df['Ay']**2 + df['Az']**2)
         mag = (mag - np.mean(mag))/np.std(mag)
         diffs = np.diff(df['Relative_Time_s'])
@@ -220,13 +221,28 @@ class MatplotlibCanvas(FigureCanvas):
         self.df['Amag_F'] = apply_lowpass(mag, 5.0, fs)
         self.ax.clear()
         self.ax.set_facecolor('#1e1e1e')
-        # Plot filtered accel and pressure only
+
+        plot_lines = []
+        if show_all:
+            accel_raw, = self.ax.plot(df['Relative_Time_s'], mag, color='#80deea', lw=0.8, alpha=0.3, label='Accel (raw)')
+            plot_lines.append(accel_raw)
         accel_smooth, = self.ax.plot(df['Relative_Time_s'], self.df['Amag_F'], color='#00bcd4', lw=1.5, label='Accel (5Hz)')
-        pressure_line = None
+        plot_lines.append(accel_smooth)
+
         if 'Pressure' in df.columns:
             p = apply_lowpass(df['Pressure'].values, 2.0, fs)
             p_s = (p - p.min()) / (p.max() - p.min()) * mag.max() if p.max() > p.min() else p
             pressure_line, = self.ax.plot(df['Relative_Time_s'], p_s, color='#ffb74d', lw=1.2, alpha=0.7, label='Pressure')
+            plot_lines.append(pressure_line)
+
+        if show_all and all(c in df.columns for c in ('Gx', 'Gy', 'Gz')):
+            gmag = np.sqrt(df['Gx']**2 + df['Gy']**2 + df['Gz']**2)
+            gmag = (gmag - np.mean(gmag))/np.std(gmag)
+            self.df['Gmag_F'] = apply_lowpass(gmag, 5.0, fs)
+            gyro_raw, = self.ax.plot(df['Relative_Time_s'], gmag, color='#f069ab', lw=0.8, alpha=0.3, label='Gyro (raw)')
+            gyro_smooth, = self.ax.plot(df['Relative_Time_s'], self.df['Gmag_F'], color='#69f0ae', lw=1.5, label='Gyro (5Hz)')
+            plot_lines.extend([gyro_raw, gyro_smooth])
+
         self.ax.tick_params(colors='#e0e0e0')
         self.ax.xaxis.label.set_color('#e0e0e0')
         self.ax.yaxis.label.set_color('#e0e0e0')
@@ -238,9 +254,6 @@ class MatplotlibCanvas(FigureCanvas):
 
         # Build mapping from legend entries to plot lines for click-to-toggle
         self._legend_to_lines = {}
-        plot_lines = [accel_smooth]
-        if pressure_line:
-            plot_lines.append(pressure_line)
         for legend_line, plot_line in zip(legend.get_lines(), plot_lines):
             legend_line.set_picker(8)  # 8pt tolerance for clicking
             self._legend_to_lines[legend_line] = [plot_line]
@@ -592,7 +605,14 @@ class SyncPlayer(QMainWindow):
         self.toggle_spec_btn.setCheckable(True)
         self.toggle_spec_btn.setChecked(True)
 
+        self.show_all_signals_btn = QPushButton("Show All Signals")
+        self.show_all_signals_btn.setCheckable(True)
+        self.show_all_signals_btn.setChecked(False)
+        self.show_all_signals_btn.setToolTip("Toggle between minimal (Accel 5Hz + Pressure) and all signals (adds raw Accel, raw+filtered Gyro)")
+        self.show_all_signals_btn.clicked.connect(self.toggle_signal_set)
+
         row_act.addStretch()
+        row_act.addWidget(self.show_all_signals_btn)
         row_act.addWidget(self.toggle_spec_btn)
         row_act.addWidget(self.abnormal_cb)
         row_act.addWidget(clr_btn)
@@ -718,7 +738,7 @@ class SyncPlayer(QMainWindow):
 
         df, _ = load_data(c)
         if df is not None:
-            self.plot.update_data(df)
+            self.plot.update_data(df, show_all=self.show_all_signals_btn.isChecked())
 
             # Highlight master alignment region if available
             rep_name = os.path.basename(dir_path)
@@ -759,6 +779,16 @@ class SyncPlayer(QMainWindow):
 
     def toggle_spectrogram(self):
         self.spectrogram.setVisible(self.toggle_spec_btn.isChecked())
+
+    def toggle_signal_set(self):
+        if getattr(self.plot, 'df', None) is None:
+            return
+        self.plot.update_data(self.plot.df, show_all=self.show_all_signals_btn.isChecked())
+        rep_name = os.path.basename(self.dirs[self.idx]) if self.idx >= 0 and self.dirs else None
+        if rep_name and rep_name in self.master_alignments:
+            align = self.master_alignments[rep_name]
+            self.plot.highlight_region(align['idx_start'], align['idx_end'])
+        self.plot.update_cursor(self.video_time_ms, self.offset_ms)
 
     def update_frame(self):
         if self.is_playing and self.cap:
@@ -980,6 +1010,7 @@ class SyncPlayer(QMainWindow):
             super().keyPressEvent(e)
 
 def capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_path, window_s=5.0):
+    """If window_s is None, plot the full IMU range instead of zooming to ±window_s."""
     """Render a composite screenshot (video frame + IMU plot) without GUI."""
     import matplotlib
     matplotlib.use('Agg')
@@ -1003,12 +1034,9 @@ def capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_pat
 
     mag = np.sqrt(df['Ax']**2 + df['Ay']**2 + df['Az']**2)
     mag = (mag - np.mean(mag)) / np.std(mag)
-    gmag = np.sqrt(df['Gx']**2 + df['Gy']**2 + df['Gz']**2)
-    gmag = (gmag - np.mean(gmag)) / np.std(gmag)
     diffs = np.diff(df['Relative_Time_s'])
     fs = 1.0 / np.mean(diffs) if len(diffs) > 0 else 100.0
     amag_f = apply_lowpass(mag, 5.0, fs)
-    gmag_f = apply_lowpass(gmag, 5.0, fs)
 
     # Cursor position in IMU time
     cursor_s = (seek_ms + offset_ms) / 1000.0
@@ -1026,12 +1054,10 @@ def capture_sync_screenshot(video_path, csv_path, seek_ms, offset_ms, output_pat
     # Right: IMU plot
     ax_imu.set_facecolor('#1e1e1e')
     t = df['Relative_Time_s'].values
-    ax_imu.plot(t, mag, color='#80deea', lw=0.8, alpha=0.3)
     ax_imu.plot(t, amag_f, color='#00bcd4', lw=1.5, label='Accel (5Hz)')
-    ax_imu.plot(t, gmag.values if hasattr(gmag, 'values') else gmag, color='#f069ab', lw=0.8, alpha=0.3)
-    ax_imu.plot(t, gmag_f, color='#69f0ae', lw=1.5, label='Gyro (5Hz)')
     ax_imu.axvline(x=cursor_s, color='#ff5252', lw=2, label=f'Cursor ({offset_ms:+d}ms offset)')
-    ax_imu.set_xlim(cursor_s - window_s, cursor_s + window_s)
+    if window_s is not None:
+        ax_imu.set_xlim(cursor_s - window_s, cursor_s + window_s)
     ax_imu.set_title(f'IMU — offset: {offset_ms:+d}ms', color='white', fontsize=10)
     ax_imu.set_xlabel('Time (s)', color='#e0e0e0')
     ax_imu.tick_params(colors='#e0e0e0')
