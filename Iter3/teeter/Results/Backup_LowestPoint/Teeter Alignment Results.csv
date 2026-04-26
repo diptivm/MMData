@@ -1,0 +1,21 @@
+Folder,ANCHOR-LOWEST-POINT,IMU-LOWEST-POINT,Offset_ms,Confidence,GT_Offset_ms,Error_ms,Notes
+Arya_Teeter_1,1955,10.542,2396,small,2535,-139,script peak_prominence_scale=0.40 picks landing impact peak
+Vivi_Teeter_1,2016,9.898,1498,small,1696,-198,script first-peak-after-lull lands on impact peak (acceptable)
+Sass_Teeter_1,2377,24.633,14729,large,15295,-566,script picks pressure right peak; landing impact in Amag is ~0.5s later (logic limit)
+Zazu_Teeter_1,2514,12.817,2342,large,3387,-1045,script picks pressure right peak; landing impact in Amag is ~1s later (logic limit)
+Arya_Teeter_2,2461,13.172,2918,small,3835,-917,val; small-dog default landed in lull between teeter ride and follow-up activity instead of impact peak
+Vivi_Teeter_2,1180,12.276,7360,small,7381,-21,val; first-peak-after-lull lands on landing impact (excellent)
+Sass_Teeter_2,2040,11.610,3110,large,3541,-431,val; pressure right peak ~0.4s before Amag impact (known large-dog logic limit)
+Zazu_Teeter_2,1705,7.296,192,large,591,-399,val; pressure right peak ~0.4s before Amag impact (known large-dog logic limit)
+Arya_Teeter_3,2122,10.929,2088,small,2461,-373,run3; small-dog default; modest early pick
+Arya_Teeter_5,3038,14.153,1495,small,1930,-435,run3; small-dog default; aligner picked an earlier first-peak-after-lull
+Vivi_Teeter_3,1520,9.775,3442,small,2237,1205,run3; small-dog overshoots — visual anchor possibly late or aligner picked later peak
+Vivi_Teeter_4,1470,7.186,1061,small,1001,60,run3; small-dog excellent (within 100 ms)
+Sass_Teeter_3,1844,15.111,7427,large,8361,-934,run3; large-dog known limitation (pressure right peak ~0.9s before Amag impact)
+Sass_Teeter_4,2126,15.065,6207,large,5403,804,run3; large-dog overshoots — pressure peak likely from a non-dismount event
+Zazu_Teeter_3,2180,10.385,1302,large,1690,-388,run3; large-dog known limitation (pressure right peak ~0.4s before Amag impact)
+Zazu_Teeter_4,1995,11.441,3129,large,3134,-5,run3; large-dog excellent (within 100 ms)
+Tigger_Teeter_1,2040,14.224,5724,large,6146,-422,run3; large-dog default; pressure right peak ~0.4s before Amag impact
+Tigger_Teeter_2,1605,11.095,4407,large,4278,129,run3; large-dog default; near excellent
+Tigger_Teeter_3,1565,13.379,6858,large,6796,62,run3; large-dog default; excellent (within 100 ms)
+Tigger_Teeter_4,1418,11.286,5378,large,5403,-25,run3; large-dog default; excellent (within 100 ms)

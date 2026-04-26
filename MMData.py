@@ -23,12 +23,43 @@ import matplotlib.cm as cm
 from PyQt5.QtMultimedia import QMediaPlayer, QMediaContent
 from PyQt5.QtCore import QUrl
 from mmdata_utils import find_video_csv_pair, ensure_audio_extracted
+import glob as _glob
 
 # --- CONFIGURATION ---
 DOWNSCALED_VIDEO_PREFIX = 'downscaled_720p_v3_'
 OFFSET_RANGE_MS = 30000
 VIDEO_SIZE = (620, 440)
 MASTER_CSV = 'FIXEDMasterAlignments/Arya_clean_master.csv'
+
+
+def compute_trim_region_from_csvs(data_dir):
+    """Derive the trim region (cleaned-CSV row indices) for a rep folder.
+
+    Looks for *_cleaned.csv and *_trimmed.csv in data_dir. Returns
+    (idx_start, idx_end) — inclusive cleaned-CSV row indices spanned by the
+    trimmed CSV — or None if the pair is missing/unreadable.
+
+    Mirrors obstacle_aligner._compute_trim_offset_from_cleaned: the trimmed
+    CSV preserves the original Timestamp values from the cleaned CSV, so we
+    locate the trimmed start/end timestamps inside the cleaned timeline.
+    """
+    cleaned = _glob.glob(os.path.join(data_dir, '*_cleaned.csv'))
+    trimmed = _glob.glob(os.path.join(data_dir, '*_trimmed.csv'))
+    if not cleaned or not trimmed:
+        return None
+    try:
+        cleaned_ts = pd.read_csv(cleaned[0], usecols=['Timestamp'])['Timestamp'].to_numpy()
+        trimmed_ts = pd.read_csv(trimmed[0], usecols=['Timestamp'])['Timestamp'].to_numpy()
+        if len(cleaned_ts) == 0 or len(trimmed_ts) == 0:
+            return None
+        idx_start = int(np.searchsorted(cleaned_ts, trimmed_ts[0], side='left'))
+        idx_end = int(np.searchsorted(cleaned_ts, trimmed_ts[-1], side='right')) - 1
+        idx_start = max(0, min(idx_start, len(cleaned_ts) - 1))
+        idx_end = max(idx_start, min(idx_end, len(cleaned_ts) - 1))
+        return idx_start, idx_end
+    except Exception as e:
+        print(f"compute_trim_region_from_csvs({data_dir}): {e}")
+        return None
 
 # --- TOOLTIPS ---
 TOOLTIPS = {
@@ -740,12 +771,13 @@ class SyncPlayer(QMainWindow):
         if df is not None:
             self.plot.update_data(df, show_all=self.show_all_signals_btn.isChecked())
 
-            # Highlight master alignment region if available
+            # Highlight trim region derived from this rep's trimmed/cleaned CSVs
             rep_name = os.path.basename(dir_path)
-            if rep_name in self.master_alignments:
-                align = self.master_alignments[rep_name]
-                self.plot.highlight_region(align['idx_start'], align['idx_end'])
-                print(f"Highlighted master region for {rep_name}: rows {align['idx_start']}..{align['idx_end']}")
+            region = compute_trim_region_from_csvs(dir_path)
+            if region is not None:
+                idx_start, idx_end = region
+                self.plot.highlight_region(idx_start, idx_end)
+                print(f"Highlighted trim region for {rep_name}: rows {idx_start}..{idx_end}")
 
             if self.cap: self.cap.release()
             self.cap = cv2.VideoCapture(v)
@@ -784,10 +816,10 @@ class SyncPlayer(QMainWindow):
         if getattr(self.plot, 'df', None) is None:
             return
         self.plot.update_data(self.plot.df, show_all=self.show_all_signals_btn.isChecked())
-        rep_name = os.path.basename(self.dirs[self.idx]) if self.idx >= 0 and self.dirs else None
-        if rep_name and rep_name in self.master_alignments:
-            align = self.master_alignments[rep_name]
-            self.plot.highlight_region(align['idx_start'], align['idx_end'])
+        if self.idx >= 0 and self.dirs:
+            region = compute_trim_region_from_csvs(self.dirs[self.idx])
+            if region is not None:
+                self.plot.highlight_region(*region)
         self.plot.update_cursor(self.video_time_ms, self.offset_ms)
 
     def update_frame(self):

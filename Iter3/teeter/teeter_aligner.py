@@ -89,7 +89,7 @@ class TeeterAligner(ObstacleAligner):
         low_quantile=0.25,
         min_low_s=0.25,
         peak_distance_s=0.12,
-        peak_prominence_scale=0.20,
+        peak_prominence_scale=0.40,
         right_base_window_s=0.45,
         lowest_search_pad_s=0.12,
     ):

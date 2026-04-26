@@ -1,0 +1,17 @@
+Folder,ANCHOR-LOWEST-POINT,IMU-LOWEST-POINT,Offset_ms,Strategy_Used,GT_Offset_ms,Error_ms,Notes
+Arya_Teeter_1,1955,10.542,2396,small,2535,-139,train; small-dog branch (Amag_F) forced; same as default — error matches original
+Vivi_Teeter_1,2016,9.898,1498,small,1696,-198,train; small-dog branch (Amag_F) forced; same as default — error matches original
+Sass_Teeter_1,2377,25.022,15118,small,15295,-177,train; small-dog branch (Amag_F) forced on large dog; +389 ms vs pressure-branch (was -566)
+Zazu_Teeter_1,2514,12.840,2365,small,3387,-1022,train; small-dog branch (Amag_F) forced on large dog; +23 ms vs pressure-branch (was -1045)
+Arya_Teeter_2,2461,13.172,2918,small,3835,-917,val; small-dog branch (Amag_F) forced; same as default — error matches original
+Vivi_Teeter_2,1180,12.276,7360,small,7381,-21,val; small-dog branch (Amag_F) forced; same as default — error matches original
+Sass_Teeter_2,2040,11.339,2839,small,3541,-702,val; small-dog branch (Amag_F) forced on large dog; -271 ms vs pressure-branch (was -431)
+Zazu_Teeter_2,1705,8.276,1172,small,591,581,val; small-dog branch (Amag_F) forced on large dog; +980 ms vs pressure-branch (was -399); now overshoots
+Arya_Teeter_3,2122,10.929,2088,small,2461,-373,run3; small-dog branch (Amag_F); same as auto (Arya is small) — error matches auto
+Arya_Teeter_5,3038,14.153,1495,small,1930,-435,run3; small-dog branch (Amag_F); same as auto (Arya is small) — error matches auto
+Vivi_Teeter_3,1520,9.775,3442,small,2237,1205,run3; small-dog branch (Amag_F); same as auto (Vivi is small) — error matches auto
+Vivi_Teeter_4,1470,7.186,1061,small,1001,60,run3; small-dog branch (Amag_F); same as auto (Vivi is small) — error matches auto
+Sass_Teeter_3,1844,14.880,7197,small,8361,-1164,run3; small-dog branch (Amag_F) forced on large dog; -230 ms vs pressure-branch (was -934) — both negative
+Sass_Teeter_4,2126,13.363,4505,small,5403,-898,run3; small-dog branch (Amag_F) forced on large dog; -1702 ms vs pressure-branch (was +804) — sign flips
+Zazu_Teeter_3,2180,10.440,1356,small,1690,-334,run3; small-dog branch (Amag_F) forced on large dog; +54 ms vs pressure-branch (was -388) — slight improvement
+Zazu_Teeter_4,1995,10.398,2086,small,3134,-1048,run3; small-dog branch (Amag_F) forced on large dog; -1043 ms vs pressure-branch (was -5) — much worse
