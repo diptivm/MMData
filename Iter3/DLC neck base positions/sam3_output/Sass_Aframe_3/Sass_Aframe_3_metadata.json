@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Sass_Aframe_3",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Sass_Aframe_3/rep3_aframe_sass_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Sass_Aframe_3/Sass_Aframe_3_sam3.mp4",
+  "total_video_frames": 2156,
+  "yolo_start_frame": 1204,
+  "sam3_frames": 952,
+  "first_detected_frame": 0,
+  "fps": 240
+}

@@ -1,0 +1,20 @@
+Aframe #,Manual Align Time,Master Alignment Start Offsets,From Master Align Offset,CR_GT,Error
+1,1065.0,,,1065,0.0
+2,2915.0,,,2915,0.0
+3,1240.0,,,1300,-60.0
+4,4776.0,,,4900,-124.0
+,,,,,
+,,,,,
+Teeter,Manual Align Time,,From Master Align Offset,CR_GT,Error
+1,2535.0,,,2600,-65.0
+2,3835.0,,,4000,-165.0
+3,2461.0,,,2100,361.0
+5,1930.0,,,1800,130.0
+,,,,,
+Jump,Manual Align Time,,From Master Align Offset,CR_GT,Error
+1,2515.0,,,2487,28.0
+2,5835.0,,,5754,81.0
+3,6400.0,,,6315,85.0
+4,1761.0,,,1672,89.0
+5,2061.0,,,2011,50.0
+6,2276.0,,,2198,78.0

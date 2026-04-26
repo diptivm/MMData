@@ -1,0 +1,18 @@
+Aframe #,Manual Align Time,Master Alignment Start Offsets,From Master Align Offset,CR_GT,Error
+Tigger_Aframe_2,1869,,,1932,-63.0
+Tigger_Aframe_3,5607.0,,,5403,204.0
+Tigger_Aframe_4,2269.0,,,2163,106.0
+,,,,,
+Teeter,Manual Align Time,,From Master Align Offset,CR_GT,Error
+Tigger_Teeter_1,6146.0,,,6179,-33.0
+Tigger_Teeter_2,4278.0,,,4328,-50.0
+Tigger_Teeter_3,6796.0,,,6776,20.0
+Tigger_Teeter_5,5496.0,,,,
+,,,,,
+Jump,Manual Align Time,,From Master Align Offset,CR_GT,Error
+Tigger_Jump_1,-4708.0,,,27194,-31902.0
+Tigger_Jump_2,,,,2657,
+Tigger_Jump_3,2951.0,,,2955,-4.0
+Tigger_Jump_4,2411.0,,,2418,-7.0
+Tigger_Jump_5,1720.0,,,1701,19.0
+Tigger_Jump_6,5016.0,,,5045,-29.0

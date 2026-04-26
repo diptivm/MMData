@@ -1,9 +1,20 @@
-Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms, Notes
-Arya_Aframe_1,770,952,1131,1319,1393,4.253,5.012,5.758,6.541,6.849,1045,high,3.551,1065,-20,phased FIXED->REL->STRIDE; Amag-snapped from script +1107
-Sass_Aframe_1,1493,1631,1793,2032,2361,21.224,21.799,22.474,23.470,24.841,15003,high,20.107,15045,-42,phased FIXED->REL->STRIDE; Amag-snapped from script +14900
-Vivi_Aframe_1,905,1029,1203,1416,1492,6.536,7.053,7.778,8.665,8.982,2765,high,5.852,2700,+65,phased FIXED->REL->STRIDE; Amag-snapped from script +2515
-Zazu_Aframe_1,1359,1429,1600,1803,2029,13.540,13.832,14.545,15.391,16.332,7878,high,12.303,7850,+28,phased FIXED->REL->STRIDE; script offset already at Amag-F local min
-Arya_Aframe_2,918,1100,1210,1370,1444,6.931,7.689,8.148,8.814,9.123,3106,high,5.732,,,phased FIXED->REL->STRIDE; Amag-snapped
-Sass_Aframe_2,1400,1540,1700,1940,2200,18.525,19.109,19.775,20.775,21.859,12692,medium,15.543,,,phased FIXED->REL->STRIDE; Amag-snapped; JUMPON/JUMPOFF/FIRST/LAST approximate due to handler occlusion (rep1-template spacing)
-Vivi_Aframe_2,946,1070,1200,1420,1496,9.283,9.799,10.341,11.258,11.574,5341,high,8.373,,,phased FIXED->REL->STRIDE; Amag-snapped
-Zazu_Aframe_2,2957,3027,3198,3401,3627,14.226,14.518,15.230,16.076,17.018,1905,medium,13.499,,,phased FIXED->REL->STRIDE; Amag-snapped (script +2199 placed APEX in descent Amag cluster); FIRST/JUMPON/JUMPOFF/LAST approximate from rep1 template
+Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms, Notes
+Arya_Aframe_1,770,952,1131,1319,1393,4.253,5.012,5.758,6.541,6.849,1045,high,3.551,1065,-20,1107,1045,1045,1045,phased FIXED->REL->STRIDE; Amag-snapped from script +1107
+Sass_Aframe_1,1493,1631,1793,2032,2361,21.224,21.799,22.474,23.470,24.841,15003,high,20.107,15045,-42,14900,15003,15003,15003,phased FIXED->REL->STRIDE; Amag-snapped from script +14900
+Vivi_Aframe_1,905,1029,1203,1416,1492,6.536,7.053,7.778,8.665,8.982,2765,high,5.852,2700,+65,2515,2765,2765,2765,phased FIXED->REL->STRIDE; Amag-snapped from script +2515
+Zazu_Aframe_1,1359,1429,1600,1803,2029,13.540,13.832,14.545,15.391,16.332,7878,high,12.303,7850,+28,7878,7878,7878,7878,phased FIXED->REL->STRIDE; script offset already at Amag-F local min
+Arya_Aframe_2,,,1180,,,,,7.929,,,3012,high,5.732,2915,+97,3012,,,,FIXED only; APEX-only aligner run
+Sass_Aframe_2,,,1630,,,,,17.268,,,10477,medium,15.543,10543,-66,10477,,,,FIXED only; APEX-only aligner run; handler occlusion
+Vivi_Aframe_2,,,1275,,,,,10.387,,,5075,high,8.373,5115,-40,5075,,,,FIXED only; APEX-only aligner run
+Zazu_Aframe_2,,,3230,,,,,15.524,,,2065,high,13.499,2218,-153,2065,,,,FIXED only; APEX-only aligner run; error > 100ms tolerance
+Arya_Aframe_3,,,1085,,,,,7.434,,,2913,high,3.611,1240,+1673,2913,,,,FIXED only; APEX-only aligner run; script likely picked wrong pressure dip
+Sass_Aframe_3,,,1455,,,,,10.204,,,4141,medium,8.682,4033,+108,4141,,,,FIXED only; APEX-only aligner run; heavy handler occlusion
+Vivi_Aframe_3,,,1200,,,,,13.104,,,8104,high,11.126,8312,-208,8104,,,,FIXED only; APEX-only aligner run
+Zazu_Aframe_3,,,1500,,,,,7.243,,,993,high,5.098,1090,-97,993,,,,FIXED only; APEX-only aligner run; handler occlusion
+Arya_Aframe_4,,,1000,,,,,8.960,,,4793,high,6.565,4776,+17,4793,,,,FIXED only; APEX-only aligner run
+Sass_Aframe_4,,,1415,,,,,10.124,,,4229,high,8.054,4183,+46,4229,,,,FIXED only; APEX-only aligner run
+Vivi_Aframe_4,,,1505,,,,,8.303,,,2033,medium,5.762,2537,-504,2033,,,,FIXED only; APEX-only aligner run; script likely picked wrong pressure dip
+Zazu_Aframe_4,,,1170,,,,,8.035,,,3160,high,5.904,3032,+128,3160,,,,FIXED only; APEX-only aligner run; handler occlusion
+Tigger_Aframe_2,,,1770,,,,,8.788,,,1413,high,6.855,1869,-456,1413,,,,FIXED only; APEX-only aligner run
+Tigger_Aframe_3,,,1525,,,,,11.580,,,5226,high,9.695,5607,-381,5226,,,,FIXED only; APEX-only aligner run
+Tigger_Aframe_4,,,1225,,,,,7.306,,,2202,medium,5.659,2269,-67,2202,,,,FIXED only; APEX-only aligner run; dog airborne over apex

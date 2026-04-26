@@ -58,11 +58,9 @@ class AframeAligner(ObstacleAligner):
     def find_apex_dip(self):
         """Find the IMU time (s) of the apex dip.
 
-        Strategy: locate the top 3 pressure dips (deepest local minima in the
-        filtered pressure curve). For each candidate, inspect the accel
-        magnitude at that same instant. Return the deepest pressure dip whose
-        accel is also much lower than the mean accel — i.e., the dog is
-        airborne (low accel) at the moment of lowest cabin pressure (apex).
+        Strategy: return the deepest local minimum of the filtered pressure
+        curve. Any residual mis-localization is handled visually in the
+        RELATIVE/STRIDE phases rather than by numerical gating here.
 
         When using a trimmed CSV, the returned time is relative to the
         *original* (untrimmed) IMU stream, adjusted by trim_offset_s.
@@ -79,9 +77,7 @@ class AframeAligner(ObstacleAligner):
 
         time_s = self.df['Relative_Time_s'].values
         pressure = self.df['Pressure_F'].values
-        amag = self.df['Amag_F'].values
 
-        # Find local minima in pressure by running find_peaks on -pressure
         min_indices, _ = find_peaks(
             -pressure,
             distance=int(self.fs * 0.3),
@@ -89,25 +85,10 @@ class AframeAligner(ObstacleAligner):
         )
 
         if len(min_indices) == 0:
-            # Fallback to global minimum
             dip_index = int(np.argmin(pressure))
-            return time_s[dip_index] + self.trim_offset_s, dip_index
+        else:
+            dip_index = int(min_indices[np.argmin(pressure[min_indices])])
 
-        # Sort by pressure value ascending — deepest dip first
-        order = np.argsort(pressure[min_indices])
-        top3 = min_indices[order[:3]]
-
-        # "Much lower than average accel": below mean - 0.5 * std
-        amag_mean = float(np.mean(amag))
-        amag_std = float(np.std(amag))
-        accel_thresh = amag_mean - 0.5 * amag_std
-
-        for idx in top3:
-            if amag[idx] < accel_thresh:
-                return time_s[idx] + self.trim_offset_s, int(idx)
-
-        # No candidate satisfied the accel constraint — fall back to deepest
-        dip_index = int(top3[0])
         return time_s[dip_index] + self.trim_offset_s, dip_index
 
     def align(self):

@@ -229,6 +229,12 @@ Arya_Flat/
 Arya_Teeter/
 FIXEDMasterAlignments/
 
+# Paper (has its own git repo)
+paper/
+
+# ACM article primary template (local)
+acmart-primary/
+
 # Docs
 find_apex_aframe_Derby.md
 \#\ RANSAC\ Alignment\ Results.md

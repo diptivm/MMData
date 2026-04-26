@@ -1,0 +1,19 @@
+Aframe #,Manual Align Time,Master Alignment Start Offsets,From Master Align Offset,,,,CR_GT,Error
+Zazu_Aframe_1,7850.0,,,,,,7850,0.0
+Zazu_Aframe_2,2218.0,,,,,,,
+Zazu_Aframe_3,1090.0,,,,,,866,224.0
+Zazu_Aframe_4,3032.0,,,2776,256.0,DVM aligns better with stride phase heuristic,3032,0.0
+,,,,,,,,
+Teeter,Manual Align Time,,From Master Align Offset,,,,CR_GT,Error
+Zazu_Teeter_1,3331.0,,,,,,3373,-42.0
+Zazu_Teeter_2,591.0,,,627,-36.0,Both very close,627,-36.0
+Zazu_Teeter_3,1690.0,,,,,,1582,108.0
+Zazu_Teeter_5,3140.0,,,,,,,
+,,,,,,,,
+Jump,Manual Align Time,,From Master Align Offset,,,,CR_GT,Error
+Zazu_Jump_1,131.0,,,,,,149,-18.0
+Zazu_Jump_2,2059.0,,,2166,-107.0,DVM aligns better with stride phase heuristic; original start is too early,2166,-107.0
+Zazu_Jump_3,1490.0,,,,,,1522,-32.0
+Zazu_Jump_4,2440.0,,,,,,2537,-97.0
+Zazu_Jump_5,890.0,,,,,,966,-76.0
+Zazu_Jump_6,15.0,,,,,,90,-75.0

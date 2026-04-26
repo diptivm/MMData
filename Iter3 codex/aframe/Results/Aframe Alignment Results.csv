@@ -1,0 +1,6 @@
+Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms, Notes
+Arya_Aframe_1,
+Arya_Aframe_2,888,1058,1200,1316,1392,6629.0,7337.3,7929.0,8412.3,8729.0,2929.0,0.89,5731.8,2915,14.0,2929.0,2929.0,2929.0,2929.0,
+Sass_Aframe_2,1492,1632,1793,1930,2060,,,,,,,,,,,,,,Apex frame corrected in visual-only pass; re-run alignment phases
+Vivi_Aframe_2,1148,1310,1400,1510,1570,,,,,,,,,,,,,,Apex frame corrected in visual-only pass; re-run alignment phases
+Zazu_Aframe_2,2988,3120,3232,3388,3524,14507.0,15057.0,15523.7,16173.7,16740.3,2057.0,0.80,13498.9,,,2057.0,2057.0,2057.0,2057.0,GT offset missing from Ground Truth Manual Alignments/Zazu_sync_log_charles.csv

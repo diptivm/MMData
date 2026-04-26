@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/DiptiVM1/Projects/MMData/**)",
+      "Bash(python3 -c ' *)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1130 --offset 3221 --window 2.0 --output tmp/val3/arya2_apex_refine_o3221.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/storyboard.py --dir 720sync/Arya_Aframe_2 --frames 1130 --offset 3221 --output Iter3/aframe/Results/Storyboards/Val3/Arya_Aframe_2_phase1_accepted.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1024 --offset 3221 --window 2.0 --output tmp/val3/arya2_jumpon_refine_o3221.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1227 --offset 3221 --window 2.0 --output tmp/val3/arya2_jumpoff_refine_o3221.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/storyboard.py --dir 720sync/Arya_Aframe_2 --frames 1024,1130,1227 --offset 3221 --output Iter3/aframe/Results/Storyboards/Val3/Arya_Aframe_2_phase2_check.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1024 --offset 3131 --window 2.0 --output tmp/val3/arya2_jumpon_refine_o3131.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1227 --offset 3131 --window 2.0 --output tmp/val3/arya2_jumpoff_refine_o3131.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1024 --offset 3191 --window 2.0 --output tmp/val3/arya2_jumpon_refine_o3191.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1227 --offset 3191 --window 2.0 --output tmp/val3/arya2_jumpoff_refine_o3191.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1130 --offset 3191 --window 2.0 --output tmp/val3/arya2_apex_latch_o3191.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/storyboard.py --dir 720sync/Arya_Aframe_2 --frames 1024,1130,1227 --offset 3191 --output Iter3/aframe/Results/Storyboards/Val3/Arya_Aframe_2_phase2_relative.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 865 --offset 3191 --window 2.0 --output tmp/val3/arya2_firststride_refine_o3191.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/refine_snapshot.py --dir 720sync/Arya_Aframe_2 --frame 1365 --offset 3191 --window 2.0 --output tmp/val3/arya2_laststride_refine_o3191.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 Iter3/storyboard.py --dir 720sync/Arya_Aframe_2 --frames 865,1024,1130,1227,1365 --offset 3191 --output Iter3/aframe/Results/Storyboards/Val3/Arya_Aframe_2_phase3_stride.png)",
+      "Bash(PYTHONPATH=/Users/DiptiVM1/Projects/MMData python3 *)"
+    ]
+  }
+}

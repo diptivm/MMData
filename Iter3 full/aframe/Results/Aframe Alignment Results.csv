@@ -1,0 +1,9 @@
+Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms, Notes
+Arya_Aframe_1,770,952,1131,1319,1393,4.253,5.012,5.758,6.541,6.849,1045,high,3.551,1065,-20,1107,1045,1045,1045,phased FIXED->REL->STRIDE; Amag-snapped from script +1107
+Sass_Aframe_1,1493,1631,1793,2032,2361,21.224,21.799,22.474,23.470,24.841,15003,high,20.107,15045,-42,14900,15003,15003,15003,phased FIXED->REL->STRIDE; Amag-snapped from script +14900
+Vivi_Aframe_1,905,1029,1203,1416,1492,6.536,7.053,7.778,8.665,8.982,2765,high,5.852,2700,+65,2515,2765,2765,2765,phased FIXED->REL->STRIDE; Amag-snapped from script +2515
+Zazu_Aframe_1,1359,1429,1600,1803,2029,13.540,13.832,14.545,15.391,16.332,7878,high,12.303,7850,+28,7878,7878,7878,7878,phased FIXED->REL->STRIDE; script offset already at Amag-F local min
+Arya_Aframe_2,865,1024,1159,1242,1365,6.704,7.367,7.929,8.275,8.788,3100,high,5.732,,,3100,N/A,3100,3100,phased FIXED->REL->STRIDE; no refinement; all heuristics satisfied
+Sass_Aframe_2,1380,1490,1610,1721,1850,16.310,16.768,17.268,17.731,18.268,10560,medium,15.543,,,10560,N/A,10560,10560,phased FIXED->REL->STRIDE; no refinement; JUMPOFF in quiet gap — no peak available
+Vivi_Aframe_2,1040,1130,1221,1408,1440,9.633,10.008,10.388,11.167,11.300,5300,high,8.373,,,5300,N/A,5300,5300,phased FIXED->REL->STRIDE; no refinement; all heuristics satisfied
+Zazu_Aframe_2,3010,3070,3220,3421,3520,14.649,14.899,15.524,16.361,16.774,2107,high,13.499,,,2107,N/A,2107,2107,phased FIXED->REL->STRIDE; no refinement; all heuristics satisfied

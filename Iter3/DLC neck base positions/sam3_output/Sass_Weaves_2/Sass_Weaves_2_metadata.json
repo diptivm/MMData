@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Sass_Weaves_2",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Sass_Weaves_2/rep2_weaves_sass_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Sass_Weaves_2/Sass_Weaves_2_sam3.mp4",
+  "total_video_frames": 1910,
+  "yolo_start_frame": 976,
+  "sam3_frames": 934,
+  "first_detected_frame": 0,
+  "fps": 240
+}

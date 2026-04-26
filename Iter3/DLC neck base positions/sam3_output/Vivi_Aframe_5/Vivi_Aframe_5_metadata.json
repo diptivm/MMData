@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Vivi_Aframe_5",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Vivi_Aframe_5/rep5_aframe_vivi_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Vivi_Aframe_5/Vivi_Aframe_5_sam3.mp4",
+  "total_video_frames": 1636,
+  "yolo_start_frame": 1036,
+  "sam3_frames": 600,
+  "first_detected_frame": 0,
+  "fps": 240
+}

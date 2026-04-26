@@ -1,0 +1,9 @@
+Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms,Notes
+Arya_Aframe_1,,,,,,,,,,,,,,,,,,,,
+Sass_Aframe_1,,,,,,,,,,,,,,,,,,,,
+Vivi_Aframe_1,,,,,,,,,,,,,,,,,,,,
+Zazu_Aframe_1,,,,,,,,,,,,,,,,,,,,
+Arya_Aframe_2,,,,,,,,,,,,,,,,,,,,
+Sass_Aframe_2,,,,,,,,,,,,,,,,,,,,
+Vivi_Aframe_2,,,,,,,,,,,,,,,,,,,,
+Zazu_Aframe_2,,,,,,,,,,,,,,,,,,,,

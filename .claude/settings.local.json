@@ -12,7 +12,8 @@
       "Bash(python find_first_peak.py 720sync/Arya_Tunnel_2/Arya_tunnel_2_trimmed.csv)",
       "Bash(python find_first_peak.py 720sync/Arya_Tunnel_2/Arya_tunnel_2_trimmed.csv --signal gmag)",
       "Bash(python tunnel_aligner.py 720sync/Arya_Tunnel_2)",
-      "Bash(python tunnel_aligner.py 720sync/Goose_Tunnel_1)"
+      "Bash(python tunnel_aligner.py 720sync/Goose_Tunnel_1)",
+      "WebSearch"
     ]
   }
 }

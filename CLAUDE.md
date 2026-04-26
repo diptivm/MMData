@@ -10,13 +10,13 @@ For each obstacle we are building an aligner class, for example aframe_aligner o
 Visual anchor feature detection:
 1. For detecting video anchor features we use instructions like in "Find motion onset.md", which detects the first onset of dog motion in the video, if visible. For all visual anchor feature detection use your own intelligence and do not rely on image processing scripts (for ex. using opencv) to analyze the images.
 2. The visual anchor frame numbers are populated in the second column of a csv for that obstacle, for example "Tunnel Motion Onset Frames.csv" (first column is the name of the folder containing the rep).
-3. Do not look at "Ground Truth Manual Alignments" at any point in visual anchor feature detection.
+3. Do not look at "Dipti Ground Truth" at any point in visual anchor feature detection.
 IMU point detection:
 1. Each IMU stream is trimmed to focus on the region of activity, so "trimmed" csv files are used for all our analyses rather than full (prefer_trimmed=true in obstacle_aligner)
 2. We can use reusable scripts to detect points of interest in the numeric imu stream, corresponding to the visual anchor features. For example, motion onset in the video is to be aligned to the "trim start time".
 Offset calcualtion:
 1. Obstacle-specific logic in the aligner class specifies how to determine the offset based on the visual anchor frame and imu point detected
 2. The computed imu point, and resulting offset are populated in subsequent columns of the csv for the obstacle, for ex. "Tunnel Motion Onset Frames.csv"
-Comparison with Ground Truth Manual Alignments:
-1. This is the only step where we can access the ground truth alignments for comparison. Populate the manual alignments where available using the respective files and rows in "Ground Truth Manual Alignments"
+Comparison with Dipti Ground Truth:
+1. This is the only step where we can access the ground truth alignments for comparison. Populate the manual alignments where available using the respective files and rows in "Dipti Ground Truth"
 2. Calculate the error as (offset_ms - ground truth offset)
