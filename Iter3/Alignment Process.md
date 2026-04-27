@@ -26,12 +26,20 @@ python storyboard.py --dir "720sync/{dog}_{Obstacle_Name}_n" \
     --output "Iter3/{Obstacle_Name}/Results/Storyboards/{rep}_phaseN.png"
 ```
 
+**GT-leakage rule (validation phase):** Storyboards used to *make or refine* a candidate offset must **never** render the ground-truth line. If your storyboard generator overlays a GT marker (e.g. for after-the-fact comparison), strip that overlay for any image you will look at while choosing or shifting the offset. Otherwise the visual decision becomes a snap-to-GT operation rather than a heuristic-driven one, and the val errors are no longer informative. The correct ordering is: (1) compute script offset blind to GT, (2) inspect a GT-free storyboard, (3) refine using only the heuristic visual cues + `refine_snapshot.py`, (4) lock in the refined offset, (5) only **then** look up GT and compute errors. A separate "comparison" storyboard that overlays both the locked-in offset and GT is fine — just don't render it until step 5.
+
 @Iter3/{Obstacle_Name}/alignment_heuristics_{Obstacle_Name}.md categorizes anchor frames with [FIXED], [RELATIVE] and [STRIDE] tags, which, if present, can be used to perform alignment in phases in that order.
 
 ## FIXED ANCHOR ALIGNMENT PHASE:
 For all [ANCHOR] keyframes of type [FIXED]:
     - The objective is to find a single offset for which the IMU point mapping to each visual anchor in this set best satisifes the heuristics specified in alignment_heuristics_{Obstacle_Name}.md.
 	- The aligner script for the obstacle, {Obstacle_Name}_aligner.py, may be helfpul as a starting point for a candidate offset. Note, run the alignment script on the trimmed version of the IMU. The offset returned will also be relative to the trimmed IMU.
+	- However, a candidate offset needs to be verified on the plot. The script is based on numerical computation on the imu stream and sometimes can fail in ways that require intelligent verification on a plot of the stream. **Render a storyboard at the script's candidate offset, open and read it, and confirm the IMU line for the FIXED anchor lands where the heuristics require before accepting it. Any subsequent refinement (e.g. Amag-snap) must also be storyboard-verified.**
+        - The most common failure mode of the script is detecting features of the IMU stream in the wrong region of the plot.
+        - The offset returned by the script is relative to the trimmed IMU, and note that any subsequent visual verification should also focus on the trimmed IMU region only.
+        - One can solve for an offset that jointly optimizes the mapping of all visual anchors to IMU, by using the relative timestamps of the anchors as a template and sliding that template along the IMU stream (we could try visually narrow down the region intelligently rather than having to explore the full length). The only fixed constraint is the relative distances between the anchor points.
+		- Once a satisfactory region is found, go to the next alignment phase
+
 ### SAVE RESULTS
 Though IMU computation from the script and visual verification focused on the trimmed region only, record the final IMU times in Iter3/aframe/Results/Aframe Alignment Results.csv wrt. the full IMU stream. Report the final offset in the Offset (ms) column.
 

@@ -1,0 +1,27 @@
+Folder,ANCHOR-LAUNCH,ANCHOR-MIDAIR,ANCHOR-CONTACT,ANCHOR-DRAWN-IN,IMU-LAUNCH,IMU-MIDAIR,IMU-CONTACT,IMU-DRAWN-IN,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms, Notes
+Arya_Jump_1,1638,1710,1731,1747,9340.0,9640.0,9727.5,9794.2,2526,high,7.937,2515,+11,2526,,,,FIXED; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Sass_Jump_1,3088,3151,3188,3213,15416.7,15679.2,15833.3,15937.5,2563,high,13.592,2550,+13,2563,,,,FIXED; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Vivi_Jump_1,556,637,654,674,4205.7,4543.2,4614.0,4697.3,1886,high,2.798,1889,-4,1886,,,,FIXED; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Zazu_Jump_1,1631,1695,1748,1777,6926.8,7193.5,7414.3,7535.2,158,high,5.865,131,+27,158,,,,FIXED; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Arya_Jump_2,1715,,1766,1778,12936.7,,13286.9,13379.5,5893,high,11.521,5835,+58,5893,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Sass_Jump_2,3102,,3168,3183,15761.8,,16181.0,16276.7,2940,high,14.248,2902,+38,2940,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Vivi_Jump_2,928,,998,1015,5090.7,,5416.4,5727.0,1334,high,0.222,-2156,+3490,1334,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); FLAG: aligner likely picked wrong IMU trough region (small-dog signal ambiguity) — large error
+Zazu_Jump_2,1515,,1555,1570,8086.9,,8619.3,8725.4,2021,high,7.278,2059,-38,2021,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Arya_Jump_3,1680,,1710,1725,13177.6,,13535.6,13619.1,6332,high,11.815,6400,-68,6332,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Arya_Jump_4,1610,,1660,1680,11140.5,,11620.9,11644.9,4582,high,6.887,1761,+2821,4582,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); FLAG: aligner likely latched on wrong IMU trough (large deviation from GT) — heuristic violation
+Arya_Jump_5,1574,,1658,1675,8525.9,,8895.4,8988.2,1988,high,7.119,2061,-73,1988,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Arya_Jump_6,1600,,1650,1670,11971.2,,12289.6,12328.7,5358,high,7.360,2276,+3082,5358,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); FLAG: aligner likely latched on wrong IMU trough (large deviation from GT) — heuristic violation
+Vivi_Jump_3,870,,895,912,10857.0,,11288.0,11376.4,7444,high,9.589,7450,-6,7444,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Vivi_Jump_4,840,,895,915,3968.2,,4355.0,4436.9,567,high,2.677,573,-6,567,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Vivi_Jump_5,872,,908,925,4524.6,,4923.1,5171.5,1114,high,3.267,1112,+2,1114,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Vivi_Jump_6,855,,895,915,4397.7,,4825.7,4913.2,1001,high,3.131,1062,-61,1001,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Zazu_Jump_3,1410,,1475,1490,7069.1,,7627.6,7722.5,1387,high,6.194,1490,-103,1387,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Zazu_Jump_4,1470,,1530,1550,8405.2,,8912.4,9009.4,2447,high,7.404,2440,+7,2447,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Zazu_Jump_5,1430,,1500,1520,6660.9,,7246.0,7350.3,895,high,5.623,890,+5,895,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Zazu_Jump_6,1640,,1710,1725,6526.8,,7093.6,7209.7,-113,high,5.670,15,-128,-113,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN)
+Tigger_Jump_1,1528,,1568,1580,3720.7,,3972.0,4055.8,-2580,high,3.575,-4708,+2128,-2580,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); Tigger master jump trim broken — used custom +/-2.5s window (anchor_offset=-466)
+Tigger_Jump_2,1322,,1378,1390,5272.5,,5742.4,5878.5,-55,high,2.783,,,-55,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); Tigger master jump trim broken — used custom +/-2.5s window (anchor_offset=-466); FLAG: no DVM GT in Round2 file
+Tigger_Jump_3,1215,,1270,1280,4588.1,,6783.8,7227.2,913,high,2.328,2951,-2038,913,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); Tigger master jump trim broken — used custom +/-2.5s window (anchor_offset=-466); FLAG: high RMSE — aligner likely picked wrong IMU trough
+Tigger_Jump_4,1258,,1322,1335,3760.5,,6603.3,6920.9,238,high,2.543,2411,-2173,238,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); Tigger master jump trim broken — used custom +/-2.5s window (anchor_offset=-466); FLAG: high RMSE — aligner likely picked wrong IMU trough
+Tigger_Jump_5,1373,,1445,1460,3737.2,,5811.7,6605.5,-595,high,3.056,1720,-2315,-595,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); Tigger master jump trim broken — used custom +/-2.5s window (anchor_offset=-466); FLAG: high RMSE — aligner likely picked wrong IMU trough
+Tigger_Jump_6,1495,,1585,1600,7415.4,,7704.8,7773.5,1135,high,2.643,5016,-3881,1135,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); Tigger master jump trim broken — used custom +/-2.5s window (anchor_offset=-466)

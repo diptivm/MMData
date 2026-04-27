@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Arya_Weaves_2",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Arya_Weaves_2/rep2_weaves_arya_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Arya_Weaves_2/Arya_Weaves_2_sam3.mp4",
+  "total_video_frames": 1783,
+  "yolo_start_frame": 732,
+  "sam3_frames": 1051,
+  "first_detected_frame": 0,
+  "fps": 240
+}

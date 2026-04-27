@@ -1,0 +1,19 @@
+Aframe #,Manual Align Time,Master Alignment Start Offsets,From Master Align Offset,,,,CR_GT,Error
+Vivi_Aframe_1,2700.0,,,,,,2537,163.0
+Vivi_Aframe_2,5115.0,,,5050,65.0,Both seem ok depending on phase ,5115,0.0
+Vivi_Aframe_3,8312.0,,,,,,8281,31.0
+Vivi_Aframe_4,2537.0,,,,,,2275,262.0
+,,,,,,,,
+Teeter,Manual Align Time,,From Master Align Offset,,,,CR_GT,Error
+Vivi_Teeter_1,1695.0,,,,,,1547,148.0
+Vivi_Teeter_2,7381.0,,,7492,-111.0,DVM aligns better with stride phase heuristic,7492,-111.0
+Vivi_Teeter_3,2237.0,,,,,,1972,265.0
+Vivi_Teeter_5,1239.0,,,,,,,
+,,,,,,,,
+Jump,Manual Align Time,,From Master Align Offset,,,,CR_GT,Error
+Vivi_Jump_1,1889,,,,,,1861,28.0
+Vivi_Jump_2,-2156.0,,,,,,-2093,-63.0
+Vivi_Jump_3,7450.0,,,,,,7492,-42.0
+Vivi_Jump_4,573.0,,,637,-64.0,DVM aligns better with jump land heuristic,637,-64.0
+Vivi_Jump_5,1112.0,,,,,,1167,-55.0
+Vivi_Jump_6,1062.0,,,,,,1062,0.0

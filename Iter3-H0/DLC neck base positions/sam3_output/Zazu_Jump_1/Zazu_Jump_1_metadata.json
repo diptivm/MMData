@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Zazu_Jump_1",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Zazu_Jump_1/rep1_jump_zazu_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Zazu_Jump_1/Zazu_Jump_1_sam3.mp4",
+  "total_video_frames": 1866,
+  "yolo_start_frame": 1476,
+  "sam3_frames": 390,
+  "first_detected_frame": 0,
+  "fps": 240
+}

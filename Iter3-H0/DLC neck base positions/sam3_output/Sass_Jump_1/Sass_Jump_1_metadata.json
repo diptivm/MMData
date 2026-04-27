@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Sass_Jump_1",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Sass_Jump_1/rep1_jump_sass_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Sass_Jump_1/Sass_Jump_1_sam3.mp4",
+  "total_video_frames": 3304,
+  "yolo_start_frame": 2952,
+  "sam3_frames": 352,
+  "first_detected_frame": 0,
+  "fps": 240
+}

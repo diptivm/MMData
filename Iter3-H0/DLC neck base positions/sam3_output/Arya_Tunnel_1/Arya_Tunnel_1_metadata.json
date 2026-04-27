@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Arya_Tunnel_1",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Arya_Tunnel_1/rep1_tunnel_arya_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Arya_Tunnel_1/Arya_Tunnel_1_sam3.mp4",
+  "total_video_frames": 680,
+  "yolo_start_frame": 26,
+  "sam3_frames": 654,
+  "first_detected_frame": 2,
+  "fps": 240
+}

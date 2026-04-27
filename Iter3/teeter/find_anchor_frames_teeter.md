@@ -26,6 +26,5 @@ Target visual anchor: The first frame where the teeter has first made contact wi
 - After this frame, the teeter typically does not tilt/ move any further.
 
 Examples: See pose of the teeter in the below images:
-Iter3/teeter/Examples/ANCHOR-TEETER-CONTACT/Sass_Teeter_1_ANCHOR-TEETER-CONTACT_f2086_o15295.png  
+Iter3/teeter/Examples/ANCHOR-TEETER-CONTACT/Sass_Teeter_1_ANCHOR-TEETER-CONTACT_f2086_o15295.png
 Iter3/teeter/Examples/ANCHOR-TEETER-CONTACT/Zazu_Teeter_1_ANCHOR-TEETER-CONTACT_f2210_o3387.png
-

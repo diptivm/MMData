@@ -7,7 +7,7 @@ Arya_Jump_2,1715,,1766,1778,12936.7,,13272.6,13363.1,5884,high,11.521,5835,+49,5
 Sass_Jump_2,3102,,3168,3183,15761.8,,16181.0,16276.7,2940,high,14.248,2902,+38,2940,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)
 Vivi_Jump_2,928,,998,1015,1520.8,,1948.9,2054.0,-2247,high,0.222,-2156,-91,-2247,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)
 Zazu_Jump_2,1515,,1555,1570,8075.3,,8610.5,8715.9,2011,high,7.278,2059,-48,2011,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)
-Arya_Jump_3,1680,,1710,1725,15415.6,,15614.5,15699.9,8471,high,11.815,6400,+2071,8471,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)
+Arya_Jump_3,1680,,1710,1725,13434.7,,13633.6,13719.0,6490,high,11.815,6400,+90,8471,6490,,,VAL; GT-blind refinement: script's weighted offset 8471 placed all 3 anchors in the post-stride quiet region after the activity cluster (wrong region); shifted to in-cluster trough at trim ~1.7s (visually estimated, GT not consulted)
 Arya_Jump_4,1610,,1660,1680,8366.2,,8724.3,8819.0,1756,high,6.887,1761,-5,1756,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)
 Arya_Jump_5,1574,,1658,1675,8525.9,,8883.4,8978.7,1981,high,7.119,2061,-80,1981,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)
 Arya_Jump_6,1600,,1650,1670,8916.7,,9270.4,9366.8,2346,high,7.360,2276,+70,2346,,,,VAL; weighted 3-anchor aligner (LAUNCH/CONTACT/DRAWN-IN); signal=Amag_F only (gyro removed)

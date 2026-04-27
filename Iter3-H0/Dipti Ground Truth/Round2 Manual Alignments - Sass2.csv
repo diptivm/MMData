@@ -1,0 +1,15 @@
+Aframe #,Manual Align Time,Master Alignment Start Offsets,From Master Align Offset,,,,CR_GT,Error
+Sass_Aframe_1,15045.0,,,,,,15045,0.0
+Sass_Aframe_2,10543.0,,,,,,10597,-54.0
+Sass_Aframe_3,4033.0,,,,,,4090,-57.0
+Sass_Aframe_4,4183.0,,,4090,93.0,DVM aligns better with stride phase heuristic,4183,0.0
+,,,,,,,,
+Teeter,Manual Align Time,,From Master Align Offset,,,,CR_GT,Error
+Sass_Teeter_1,15295.0,,,,,,15313,-18.0
+Sass_Teeter_2,3541.0,,,3552,-11.0,Not checked (~10ms),3552,-11.0
+Sass_Teeter_3,8361.0,,,,,,8328,33.0
+Sass_Teeter_5,5453.0,,,,,,,
+,,,,,,,,
+Jump,Manual Align Time,,From Master Align Offset,,,,CR_GT,Error
+Sass_Jump_1,2550.0,,,,,,2537,13.0
+Sass_Jump_2,2902.0,,,2955,-53.0,DVM aligns slightly better with stride phase heuristic,2955,-53.0

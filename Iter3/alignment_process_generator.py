@@ -59,6 +59,8 @@ python storyboard.py --dir "720sync/{dog}_{Obstacle_Name}_n" \\
     --output "Iter3/{Obstacle_Name}/Results/Storyboards/{rep}_phaseN.png"
 ```
 
+**GT-leakage rule (validation phase):** Storyboards used to *make or refine* a candidate offset must **never** render the ground-truth line. If your storyboard generator overlays a GT marker (e.g. for after-the-fact comparison), strip that overlay for any image you will look at while choosing or shifting the offset. Otherwise the visual decision becomes a snap-to-GT operation rather than a heuristic-driven one, and the val errors are no longer informative. The correct ordering is: (1) compute script offset blind to GT, (2) inspect a GT-free storyboard, (3) refine using only the heuristic visual cues + `refine_snapshot.py`, (4) lock in the refined offset, (5) only **then** look up GT and compute errors. A separate "comparison" storyboard that overlays both the locked-in offset and GT is fine — just don't render it until step 5.
+
 @Iter3/{Obstacle_Name}/alignment_heuristics_{Obstacle_Name}.md categorizes anchor frames with [FIXED], [RELATIVE] and [STRIDE] tags, which, if present, can be used to perform alignment in phases in that order.
 
 """

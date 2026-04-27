@@ -1,0 +1,10 @@
+{
+  "dog_obstacle": "Vivi_Teeter_1",
+  "video_path": "/storage/ice-shared/cs8903s06/720sync/Vivi_Teeter_1/rep1_teeter_vivi_full_720p.mp4",
+  "output_video": "/home/hice1/dmotwani7/scratch/sam3_output/Vivi_Teeter_1/Vivi_Teeter_1_sam3.mp4",
+  "total_video_frames": 2077,
+  "yolo_start_frame": 1250,
+  "sam3_frames": 827,
+  "first_detected_frame": 0,
+  "fps": 240
+}

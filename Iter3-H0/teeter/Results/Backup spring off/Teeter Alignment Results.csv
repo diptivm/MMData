@@ -1,0 +1,21 @@
+Folder,ANCHOR-SPRING-OFF,IMU-SPRING-OFF,Offset_ms,Strategy_Used,Anchor_Name,GT_Offset_ms,Error_ms,Notes
+Arya_Teeter_1,1910,10.542,2584,small,hind_legs_leave_teeter,2535,49,within 100 ms
+Vivi_Teeter_1,1974,9.898,1673,small,hind_legs_leave_teeter,1695,-22,within 100 ms
+Sass_Teeter_1,2329,25.022,15318,large,hind_legs_leave_teeter,15295,23,within 100 ms
+Zazu_Teeter_1,2467,12.840,2561,large,hind_legs_leave_teeter,3387,-826,OFF by -826 ms
+Arya_Teeter_2,2446,13.172,2981,small,hind_legs_leave_teeter,3835,-854,OFF by -854 ms
+Arya_Teeter_3,2098,10.929,2188,small,hind_legs_leave_teeter,2461,-273,within 500 ms
+Arya_Teeter_5,3015,14.153,1590,small,hind_legs_leave_teeter,1930,-340,within 500 ms
+Vivi_Teeter_2,1187,12.276,7330,small,hind_legs_leave_teeter,7381,-51,within 100 ms
+Vivi_Teeter_3,1505,9.775,3504,small,hind_legs_leave_teeter,2237,1267,OFF by +1267 ms; visual occluded by handler
+Vivi_Teeter_4,1454,7.186,1128,small,hind_legs_leave_teeter,1001,127,within 200 ms
+Sass_Teeter_2,2086,12.568,3876,large,hind_legs_leave_teeter,3541,335,within 500 ms
+Sass_Teeter_3,1820,16.002,8419,large,hind_legs_leave_teeter,8361,58,within 100 ms
+Sass_Teeter_4,2020,14.308,5892,large,hind_legs_leave_teeter,5403,489,within 500 ms
+Zazu_Teeter_2,1684,8.276,1260,large,hind_legs_leave_teeter,591,669,OFF by +669 ms
+Zazu_Teeter_3,2189,10.440,1319,large,hind_legs_leave_teeter,1690,-371,within 500 ms
+Zazu_Teeter_4,1968,10.398,2198,large,hind_legs_leave_teeter,3134,-936,OFF by -936 ms
+Tigger_Teeter_1,1740,15.719,8469,large,hind_legs_leave_teeter,6146,2323,OFF by +2323 ms
+Tigger_Teeter_2,1640,12.432,5599,large,hind_legs_leave_teeter,4278,1321,OFF by +1321 ms
+Tigger_Teeter_3,1725,14.224,7036,large,hind_legs_leave_teeter,6796,240,within 500 ms
+Tigger_Teeter_4,1620,12.368,5618,large,hind_legs_leave_teeter,5403,215,within 500 ms
