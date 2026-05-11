@@ -1,0 +1,5 @@
+Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms, Notes
+Rockett_Aframe_1,,,1380,,,,,7.592,,,1842,high,4.761,1642,+200,1842,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Rockett_Aframe_2,,,1260,,,,,10.086,,,4836,medium,7.396,4925,-89,4836,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Rockett_Aframe_3,,,1090,,,,,4.167,,,-375,high,2.181,-328,-47,-375,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Rockett_Aframe_4,,,990,,,,,8.923,,,4798,medium,6.978,4679,+119,4798,,,,FIXED only; APEX-only aligner run; Rockett val phase

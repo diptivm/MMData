@@ -1,0 +1,5 @@
+Folder,ANCHOR-SPRING-OFF,IMU-SPRING-OFF,ANCHOR-TEETER-CONTACT,IMU-TEETER-CONTACT,Offset_ms,Strategy_Used,Anchor_Name,GT_Offset_ms,Error_ms,Notes
+Rockett_Teeter_1,1714,10.618,,,3476,small,hind_legs_leave_teeter,3313,+163,within 500 ms; Rockett val phase
+Rockett_Teeter_2,1765,9.519,,,2165,small,hind_legs_leave_teeter,2716,-551,OFF by -551 ms; Rockett val phase; script picked first small post-low-region peak; tall impact peak likely at trim ~5.0s
+Rockett_Teeter_3,1775,12.892,,,5496,small,hind_legs_leave_teeter,5940,-444,within 500 ms; Rockett val phase
+Rockett_Teeter_4,1800,9.743,,,2243,small,hind_legs_leave_teeter,2657,-414,within 500 ms; Rockett val phase

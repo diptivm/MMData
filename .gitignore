@@ -232,6 +232,9 @@ FIXEDMasterAlignments/
 # Paper (has its own git repo)
 paper/
 
+# Literature review (local)
+Literature Review/
+
 # ACM article primary template (local)
 acmart-primary/
 

@@ -24,11 +24,10 @@ from scipy.signal import savgol_filter
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ITER3 = os.path.dirname(_HERE)
-_REPO = os.path.dirname(_ITER3)
-sys.path.insert(0, _REPO)
-sys.path.insert(0, _ITER3)
+if _ITER3 not in sys.path:
+    sys.path.insert(0, _ITER3)
 
-from MMData import apply_lowpass, load_data
+from mmdata_helpers import apply_lowpass, load_data
 from mmdata_utils import find_video_csv_pair
 
 

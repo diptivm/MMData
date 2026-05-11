@@ -1,0 +1,65 @@
+Folder,ANCHOR-FIRST-STRIDE,ANCHOR-JUMPON,ANCHOR-APEX,ANCHOR-JUMPOFF,ANCHOR-LAST-STRIDE,IMU-FIRST-STRIDE,IMU-JUMPON,IMU-APEX,IMU-JUMPOFF,IMU-LAST-STRIDE,Offset_ms,Confidence,IMU_Trim_Start_Time,GT_Offset_ms,Error_ms,Phase1_Script_Offset_ms,Phase1_Snapped_Offset_ms,Phase2_Relative_Offset_ms,Phase3_Stride_Offset_ms, Notes
+Rockett_Aframe_1,,,1380,,,,,7.592,,,1842,high,4.761,1642,+200,1842,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Rockett_Aframe_2,,,1260,,,,,10.086,,,4836,medium,7.396,4925,-89,4836,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Rockett_Aframe_3,,,1090,,,,,4.167,,,-375,high,2.181,-328,-47,-375,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Rockett_Aframe_4,,,990,,,,,8.923,,,4798,medium,6.978,4679,+119,4798,,,,FIXED only; APEX-only aligner run; Rockett val phase
+Cayenne_Aframe_1,,,1980,,,,,18363.3,,,10113,low,16.294,,,10113,,,,VAL; Cayenne per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Cayenne_Aframe_2,,,1649,,,,,8121.5,,,1251,medium,6.091,,,1251,,,,VAL; Cayenne per-rep visual APEX from fine scout reads
+Cayenne_Aframe_3,,,1666,,,,,10973.0,,,4031,low,8.217,,,4031,,,,VAL; Cayenne per-rep visual APEX; TRIM MISMATCH: trim window does not include visible aframe activity - alignment unreliable; trim window does not include the visible aframe activity
+Cayenne_Aframe_4,,,1559,,,,,8354.7,,,1859,medium,5.881,,,1859,,,,VAL; Cayenne per-rep visual APEX from fine scout reads
+Chester_Aframe_1,,,1481,,,,,7485.0,,,1314,medium,6.002,,,1314,,,,VAL; Chester per-rep visual APEX from fine scout reads
+Chester_Aframe_2,,,1762,,,,,9284.3,,,1943,medium,7.312,,,1943,,,,VAL; Chester per-rep visual APEX from fine scout reads; narrow trim (~60 frames) - APEX is near scout window edge, may be slightly off
+Chester_Aframe_3,,,1426,,,,,7720.7,,,1779,medium,5.728,,,1779,,,,VAL; Chester per-rep visual APEX from fine scout reads
+Chester_Aframe_4,,,1231,,,,,6269.5,,,1140,medium,4.522,,,1140,,,,VAL; Chester per-rep visual APEX from fine scout reads
+Delta_Aframe_1,,,1305,,,,,11119.5,,,5682,low,9.471,,,5682,,,,VAL; Delta per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Delta_Aframe_2,,,1384,,,,,16267.5,,,10501,low,14.576,,,10501,,,,VAL; Delta per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Delta_Aframe_3,,,1043,,,,,12343.8,,,7998,low,10.527,,,7998,,,,VAL; Delta per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable; apex moment estimated from descending position; climb itself off-screen in scout
+Delta_Aframe_4,,,1210,,,,,13605.6,,,8564,low,12.052,,,8564,,,,VAL; Delta per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Derby_Aframe_1,,,473,,,,,6386.2,,,4415,medium,4.476,,,4415,,,,VAL; Derby per-rep visual APEX from fine scout reads
+Derby_Aframe_2,,,670,,,,,4767.8,,,1976,medium,2.795,,,1976,,,,VAL; Derby per-rep visual APEX from fine scout reads; APEX may be earlier than scout window start; estimate
+Derby_Aframe_3,,,570,,,,,6879.0,,,4504,medium,5.300,,,4504,,,,VAL; Derby per-rep visual APEX from fine scout reads; APEX estimated; dog visible only at descending side of aframe in scout
+Derby_Aframe_4,,,996,,,,,8314.7,,,4165,medium,6.449,,,4165,,,,VAL; Derby per-rep visual APEX from fine scout reads; APEX estimated; dog visible only at descending base in scout
+Dolphin_Aframe_1,,,1036,,,,,,,,,low,,,,,,,,VAL; Dolphin per-rep visual APEX; TINY TRIM (4 rows) - ALIGNMENT SKIPPED, master alignment broken. Visual frame only.
+Dolphin_Aframe_2,,,1041,,,,,,,,,low,,,,,,,,VAL; Dolphin per-rep visual APEX; TINY TRIM (4 rows) - ALIGNMENT SKIPPED, master alignment broken. Visual frame only.
+Dolphin_Aframe_3,,,1042,,,,,,,,,low,,,,,,,,VAL; Dolphin per-rep visual APEX; TINY TRIM (4 rows) - ALIGNMENT SKIPPED, master alignment broken. Visual frame only.
+Dolphin_Aframe_4,,,900,,,,,,,,,low,,,,,,,,VAL; Dolphin per-rep visual APEX; TINY TRIM (4 rows) - ALIGNMENT SKIPPED, master alignment broken. Visual frame only.
+Goose_Aframe_1,,,1404,,,,,11699.1,,,5849,low,10.201,,,5849,,,,VAL; Goose per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Goose_Aframe_2,,,1171,,,,,11047.7,,,6169,low,9.550,,,6169,,,,VAL; Goose per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Goose_Aframe_3,,,1369,,,,,9737.1,,,4033,medium,8.264,,,4033,,,,VAL; Goose per-rep visual APEX from fine scout reads
+Goose_Aframe_4,,,1292,,,,,15275.3,,,9892,low,12.486,,,9892,,,,VAL; Goose per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Izzy_Aframe_1,,,924,,,,,9552.0,,,5702,low,7.217,,,5702,,,,VAL; Izzy per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Izzy_Aframe_2,,,968,,,,,9001.8,,,4968,low,6.787,,,4968,,,,VAL; Izzy per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Izzy_Aframe_3,,,877,,,,,8835.2,,,5181,low,6.663,,,5181,,,,VAL; Izzy per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Izzy_Aframe_4,,,939,,,,,8677.9,,,4765,low,6.437,,,4765,,,,VAL; Izzy per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Jyn_Aframe_1,,,1300,,,,,12365.0,,,6948,low,10.550,,,6948,,,,VAL; Jyn per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable; APEX estimated; dog visible past aframe in scout
+Jyn_Aframe_2,,,1287,,,,,7160.2,,,1798,medium,5.365,,,1798,,,,VAL; Jyn per-rep visual APEX from fine scout reads
+Jyn_Aframe_3,,,1208,,,,,10502.0,,,5469,medium,8.716,,,5469,,,,VAL; Jyn per-rep visual APEX from fine scout reads
+Jyn_Aframe_4,,,1130,,,,,10991.4,,,6283,low,9.321,,,6283,,,,VAL; Jyn per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Kahlua_Aframe_1,,,1990,,,,,9995.4,,,1704,low,8.249,,,1704,,,,VAL; Kahlua per-rep visual APEX; TRIM MISMATCH: trim window does not include visible aframe activity - alignment unreliable; narrow trim (~70 frames) shows dog walking past aframe; APEX moment is earlier in cleaned IMU
+Kahlua_Aframe_2,,,810,,,,,4869.6,,,1495,medium,3.058,,,1495,,,,VAL; Kahlua per-rep visual APEX from fine scout reads
+Kahlua_Aframe_3,,,786,,,,,4002.6,,,728,medium,1.806,,,728,,,,VAL; Kahlua per-rep visual APEX from fine scout reads
+Kahlua_Aframe_4,,,974,,,,,5624.6,,,1566,medium,3.535,,,1566,,,,VAL; Kahlua per-rep visual APEX from fine scout reads
+Nico_Aframe_1,,,841,,,,,12149.6,,,8645,low,10.766,,,8645,,,,VAL; Nico per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Nico_Aframe_2,,,769,,,,,4643.6,,,1439,medium,3.206,,,1439,,,,VAL; Nico per-rep visual APEX from fine scout reads; APEX may be earlier than scout window start
+Nico_Aframe_3,,,1900,,,,,9622.9,,,1706,low,7.920,,,1706,,,,VAL; Nico per-rep visual APEX; TRIM MISMATCH: trim window does not include visible aframe activity - alignment unreliable; narrow trim (~26 frames) shows dog walking; APEX moment not in trim
+Nico_Aframe_4,,,730,,,,,12425.9,,,9384,low,9.434,,,9384,,,,VAL; Nico per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Noodle_Aframe_1,,,846,,,,,27962.5,,,24438,low,25.256,,,24438,,,,VAL; Noodle per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Noodle_Aframe_2,,,1334,,,,,7614.9,,,2057,medium,5.422,,,2057,,,,VAL; Noodle per-rep visual APEX from fine scout reads
+Noodle_Aframe_3,,,1089,,,,,6273.3,,,1736,medium,4.104,,,1736,,,,VAL; Noodle per-rep visual APEX from fine scout reads
+Noodle_Aframe_4,,,1394,,,,,7959.8,,,2151,medium,5.644,,,2151,,,,VAL; Noodle per-rep visual APEX from fine scout reads
+Pizza_Aframe_1,,,1452,,,,,7958.1,,,1908,medium,5.889,,,1908,,,,VAL; Pizza per-rep visual APEX from fine scout reads
+Pizza_Aframe_2,,,1356,,,,,7414.9,,,1765,medium,5.447,,,1765,,,,VAL; Pizza per-rep visual APEX from fine scout reads
+Pizza_Aframe_3,,,1246,,,,,12729.6,,,7538,low,10.697,,,7538,,,,VAL; Pizza per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Pizza_Aframe_4,,,1470,,,,,7885.8,,,1761,medium,5.981,,,1761,,,,VAL; Pizza per-rep visual APEX from fine scout reads
+Raina_Aframe_1,,,1316,,,,,21461.4,,,15978,low,19.464,,,15978,,,,VAL; Raina per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Raina_Aframe_2,,,1340,,,,,12173.6,,,6590,low,9.836,,,6590,,,,VAL; Raina per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Raina_Aframe_3,,,1291,,,,,15964.1,,,10585,low,13.527,,,10585,,,,VAL; Raina per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Raina_Aframe_4,,,1233,,,,,10748.8,,,5611,low,8.709,,,5611,,,,VAL; Raina per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Revv_Aframe_1,,,1104,,,,,4405.9,,,-194,medium,2.685,,,-194,,,,VAL; Revv per-rep visual APEX from fine scout reads
+Revv_Aframe_2,,,1045,,,,,153441.6,,,149087,low,148.632,,,149087,,,,VAL; Revv per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Revv_Aframe_3,,,914,,,,,8919.0,,,5111,low,7.341,,,5111,,,,VAL; Revv per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Revv_Aframe_4,,,883,,,,,13529.6,,,9850,low,11.924,,,9850,,,,VAL; Revv per-rep visual APEX; BROKEN TRIM: master trim past video end - alignment unreliable
+Rumchata_Aframe_1,,,891,,,,,4935.4,,,1223,medium,3.273,1463,-240,1223,,,,VAL; Rumchata per-rep visual APEX from fine scout reads
+Rumchata_Aframe_2,,,1007,,,,,5714.5,,,1519,medium,4.097,1821,-302,1519,,,,VAL; Rumchata per-rep visual APEX from fine scout reads
+Rumchata_Aframe_3,,,977,,,,,5611.0,,,1540,medium,3.962,1642,-102,1540,,,,VAL; Rumchata per-rep visual APEX from fine scout reads
+Rumchata_Aframe_4,,,951,,,,,5203.4,,,1241,medium,3.742,1881,-640,1241,,,,VAL; Rumchata per-rep visual APEX from fine scout reads

@@ -15,3 +15,6 @@ These notes document *why* the current large-dog logic looks the way it does. Th
 - The aligner uses `Amag_F` only for both branches. Earlier `teeter_aligner.py` had a pressure-based large-dog branch (`_detect_large_dog_anchor`) that returned a `lowest_point_after_tilt` plateau. That branch is gone — pressure is no longer used.
 - The large-dog branch uses **chronologically-first acceptable** lull-peak pair (not the widest-lull ranking used for small dogs). On Sass_Teeter_1 the widest-lull pair fell on the dog's post-impact quiet (~1 s after the actual board strike), pulling the anchor far past TEETER-CONTACT. The chronologically-first ranking catches the board-impact lull instead.
 - The large-dog branch returns the **left-base trough** (between the lull's end and the peak), not the right-base trough used for small dogs. The visual TEETER-CONTACT moment in IMU terms sits on the rising edge into the impact peak, closer to the left-base than to the post-peak right-base.
+
+## FIXED+IMU-ADJ additions
+

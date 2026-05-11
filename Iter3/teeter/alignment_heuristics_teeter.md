@@ -58,3 +58,27 @@ The aligner's `strategy="auto"` mode resolves the dog-size branch from the rep f
 - `KNOWN_LARGE_DOGS = {Sass, Tigger, Zazu}` → `"large"`
 
 Pass `strategy="small"` or `strategy="large"` explicitly for unknown dogs.
+
+## FIXED+IMU-ADJ heuristics
+
+
+### [ANCHOR-SPRING-OFF] (small dogs)
+
+Common failure modes:
+- A smaller peak occuring in the same lull region can outrank the true spring-off peak, or a lull-peak pair can be selected from a completely different region of the IMU. If a wrong region is picked, flag it in the storyboard and correct it visually.
+- The residual error must be caught and corrected visually in the storyboard and subsequent refinement, not by numerical post-processing in the FIXED phase. Always visually verify the returned IMU point on the storyboard before accepting it.
+
+Examples: See position of vertical red line in below images.
+Iter3/teeter/Examples/ANCHOR-SPRING-OFF/Arya_Teeter_1_ANCHOR-SPRING-OFF_f1912_o2535.png
+Iter3/teeter/Examples/ANCHOR-SPRING-OFF/Vivi_Teeter_1_ANCHOR-SPRING-OFF_f1968_o1695.png
+
+### [ANCHOR-TEETER-CONTACT] (large dogs)
+
+Common failure modes:
+- A smaller peak occuring in the same lull region can outrank the true teeter-contact peak, or a lull-peak pair can be selected from a completely different region of the IMU. If a wrong region is picked, flag it in the storyboard and correct it visually.
+- The residual error must be caught and corrected visually in the storyboard and subsequent refinement, not by numerical post-processing in the FIXED phase. Always visually verify the returned IMU point on the storyboard before accepting it.
+
+Examples: See position of vertical red line in below images.
+Iter3/teeter/Examples/ANCHOR-TEETER-CONTACT/Sass_Teeter_1_ANCHOR-TEETER-CONTACT_f2086_o15295.png
+Iter3/teeter/Examples/ANCHOR-TEETER-CONTACT/Zazu_Teeter_1_ANCHOR-TEETER-CONTACT_f2210_o3387.png
+

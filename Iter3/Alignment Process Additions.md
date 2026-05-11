@@ -8,7 +8,7 @@ All anchor frame numbers — FIXED, RELATIVE, and STRIDE — must be derived by 
 
 The obstacle-specific heuristics file (`Iter3/{Obstacle_Name}/alignment_heuristics_{Obstacle_Name}.md`) and its companion additions file (`Iter3/{Obstacle_Name}/alignment_heuristics_{Obstacle_Name}_additions.md`) are the ground truth for where every anchor's IMU line should land. **Both files must be read in full at the start of every alignment session**, and re-opened whenever you render a phase storyboard so you can check the candidate against the stored visual examples.
 
-The example images referenced under each `[ANCHOR-...]` section (e.g. `Iter3/aframe/Examples/ANCHOR-JUMPON/...`) are not decorative — they are the canonical definition of where the anchor's red line sits in the IMU plot. For every phase of every rep, before accepting a candidate offset:
+The example images referenced under each `[ANCHOR-...]` section (e.g. `Iter3/aframe/Examples/ANCHOR-JUMPON/...`) are the canonical definition of where the anchor's red line sits in the IMU plot. For every phase of every rep, before accepting a candidate offset:
 
 1. Render the phase storyboard at the candidate offset.
 2. Open the example image for each anchor of that phase's type from the heuristics file.
@@ -22,7 +22,7 @@ A single scalar offset shifts every anchor line on the plot in the same directio
 - **all shifted too early** — every line appears to the left of where the examples put it, or
 - **all shifted too late** — every line appears to the right of where the examples put it.
 
-A failure mode where one anchor appears "too early" and another "too late" under the same offset is **impossible**. If your storyboard reading suggests that, the reading of at least one anchor is wrong — re-check against the visual examples, do not try to "compromise" the offset.
+A failure mode where one anchor appears "too early" and another "too late" under the same offset is **impossible**. If your storyboard reading suggests that, the reading of at least one anchor is wrong — try to find the best "compromise" offset and note this in the Notes column of the results csv.
 
 When refining, read the direction of the error from the anchor you are most confident in, then slide the offset and verify that *every* anchor of that phase's type also improves (not just the one you were focused on).
 
@@ -36,7 +36,7 @@ If it does not, refine the offset and re-render before moving to the next phase.
 
 ## Two-tool refinement: storyboard for direction, `refine_snapshot.py` for fine tuning
 
-Refinement within a phase uses **both** `Iter3/storyboard.py` and `Iter3/refine_snapshot.py`, each for a different purpose. Mixing them up is a common failure mode.
+Refinement within a phase uses **both** `Iter3/storyboard.py` and `Iter3/refine_snapshot.py`, each for a different purpose.
 
 - **`storyboard.py` — coarse alignment, direction of shift.** The storyboard renders the full trimmed IMU range (tens of seconds wide). Its job is to tell you (1) whether the candidate is in the correct region of the stream at all, and (2) if it is approximately right, which direction (earlier or later) the offset needs to move. Reading the wide view is also how you avoid latching onto the wrong peak within a periodic pattern: in a rep with 4–5 stride peaks in the approach and run-out, a zoomed 2 s view cannot distinguish peak N from peak N±1, but the wide storyboard shows the anchor lines against the entire sequence and makes the correct peak identification obvious.
 - **`refine_snapshot.py` — fine alignment only.** Only after the storyboard confirms the candidate is in the right region and you know the direction of any residual error, use `refine_snapshot.py` to tighten the alignment against the visual examples. The wrapper produces a zoomed per-anchor composite view (video frame + trimmed IMU plot windowed around the anchor's cursor).

@@ -1,0 +1,71 @@
+Folder,ANCHOR-SPRING-OFF,IMU-SPRING-OFF,ANCHOR-TEETER-CONTACT,IMU-TEETER-CONTACT,Offset_ms,Strategy_Used,Anchor_Name,GT_Offset_ms,Error_ms,Notes
+Rockett_Teeter_1,1714,10.618,,,3476,small,hind_legs_leave_teeter,3313,+163,within 500 ms; Rockett val phase
+Rockett_Teeter_2,1765,9.519,,,2165,small,hind_legs_leave_teeter,2716,-551,OFF by -551 ms; Rockett val phase; script picked first small post-low-region peak; tall impact peak likely at trim ~5.0s
+Rockett_Teeter_3,1775,12.892,,,5496,small,hind_legs_leave_teeter,5940,-444,within 500 ms; Rockett val phase
+Rockett_Teeter_4,1800,9.743,,,2243,small,hind_legs_leave_teeter,2657,-414,within 500 ms; Rockett val phase
+Aeros_Teeter_1,,,1093,10.773,6219,large,lowest_point_after_tilt,,,"rem_dogs val; medium dog, board contact at TEETER-CONTACT clearly visible"
+Aeros_Teeter_2,,,762,15.488,12313,large,lowest_point_after_tilt,,,"rem_dogs val; trim window wide, dog visible early in scout, anchor estimate may be off"
+Aeros_Teeter_3,,,1351,10.528,4899,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Aeros_Teeter_4,,,1572,8.188,1638,large,lowest_point_after_tilt,,,"rem_dogs val; tight 2.5s trim window, dog visible at end"
+Cayenne_Teeter_1,,,1857,21.603,13866,large,lowest_point_after_tilt,,,"rem_dogs val; wide scout, dog enters late around f1731"
+Cayenne_Teeter_2,,,3324,19.451,5601,large,lowest_point_after_tilt,,,"rem_dogs val; very wide scout, multiple teeter passes possible; picked clearest contact"
+Cayenne_Teeter_3,,,1888,14.862,6995,large,lowest_point_after_tilt,,,rem_dogs val; dog enters teeter region late in scout
+Cayenne_Teeter_4,,,1737,7.088,-150,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity in mid-scout
+Chester_Teeter_1,,,1321,7.379,1875,large,lowest_point_after_tilt,,,"rem_dogs val; narrow scout f1187-1370, dog on teeter throughout"
+Chester_Teeter_2,,,1669,12.429,5475,large,lowest_point_after_tilt,,,"rem_dogs val; very wide scout, teeter activity around f1517-1669"
+Chester_Teeter_3,,,1248,7.602,2402,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact mid-scout
+Chester_Teeter_4,,,1373,7.647,1927,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Delta_Teeter_1,,,1459,19.103,13024,large,lowest_point_after_tilt,,,"rem_dogs val; small dog, hard to see in wide scout; anchor low confidence"
+Delta_Teeter_2,,,1512,23.377,17077,large,lowest_point_after_tilt,,,rem_dogs val; small dog hard to discern; anchor estimate
+Delta_Teeter_3,,,1904,23.748,15814,large,lowest_point_after_tilt,,,"rem_dogs val; small dog, scout span unclear; estimate only"
+Delta_Teeter_4,,,1654,19.343,12451,large,lowest_point_after_tilt,,,rem_dogs val; small dog visible late in scout
+Derby_Teeter_1,,,1294,7.300,1908,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Derby_Teeter_2,,,1812,10.684,3134,large,lowest_point_after_tilt,,,"rem_dogs val; scout shows running motion, possible TRIM MISMATCH; anchor estimate from running gait"
+Derby_Teeter_3,,,1009,6.051,1847,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Derby_Teeter_4,,,1112,13.348,8715,large,lowest_point_after_tilt,,,rem_dogs val; activity in scout midrange
+Dolphin_Teeter_1,,,1495,8.249,2020,large,lowest_point_after_tilt,,,"rem_dogs val; multiple figures in scout, picked dog silhouette"
+Dolphin_Teeter_2,,,1340,7.690,2107,large,lowest_point_after_tilt,,,rem_dogs val; multiple figures in scout
+Dolphin_Teeter_3,,,1230,6.044,919,large,lowest_point_after_tilt,,,rem_dogs val; multiple figures with handler
+Dolphin_Teeter_4,,,1248,6.459,1259,large,lowest_point_after_tilt,,,rem_dogs val; multiple figures
+Goose_Teeter_1,,,1467,15.433,9321,large,lowest_point_after_tilt,,,"rem_dogs val; large dark dog, clear teeter activity late in scout"
+Goose_Teeter_2,,,1745,8.888,1617,large,lowest_point_after_tilt,,,"rem_dogs val; very tight scout span (21 frame range f1734-1755), dog on teeter throughout — TIGHT TRIM"
+Goose_Teeter_3,,,1675,8.418,1438,large,lowest_point_after_tilt,,,"rem_dogs val; multiple figures, picked dog silhouette"
+Goose_Teeter_4,,,1466,9.933,3824,large,lowest_point_after_tilt,,,rem_dogs val; teeter activity at end of scout
+Izzy_Teeter_1,,,1601,8.735,2065,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Izzy_Teeter_2,,,1316,7.790,2307,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Izzy_Teeter_3,,,1385,7.107,1336,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Izzy_Teeter_4,,,560,2.661,328,large,lowest_point_after_tilt,,,"rem_dogs val; trim_offset near zero (0.06s), trim region starts at IMU stream beginning"
+Izzy_Teeter_5,,,1208,5.451,417,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter contact
+Jyn_Teeter_1,,,1517,,,large,lowest_point_after_tilt,,,"rem_dogs val; small dog with handler, picks moderate confidence; ALIGN FAILED: ValueError: Could not find enough pressure peaks for teeter alignment."
+Jyn_Teeter_2,,,1968,10.164,1964,large,lowest_point_after_tilt,,,"rem_dogs val; small dog, multiple figures"
+Jyn_Teeter_3,,,1716,8.323,1173,large,lowest_point_after_tilt,,,rem_dogs val; small dog
+Jyn_Teeter_4,,,1524,,,large,lowest_point_after_tilt,,,"rem_dogs val; small dog, scout shows mostly handler at start; anchor estimate from late activity; ALIGN FAILED: ValueError: Could not find enough pressure peaks for teeter alignment."
+Kahlua_Teeter_1,,,2188,11.129,2012,large,lowest_point_after_tilt,,,"rem_dogs val; very narrow scout f2089-2302 (~213 frames), dog on teeter throughout"
+Kahlua_Teeter_2,,,1572,15.789,9239,large,lowest_point_after_tilt,,,"rem_dogs val; small dog, mid-scout teeter activity"
+Kahlua_Teeter_3,,,1252,3.215,-2001,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Kahlua_Teeter_4,,,1413,7.938,2050,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Nico_Teeter_1,,,817,21.671,18267,large,lowest_point_after_tilt,,,"rem_dogs val; dark dog, teeter activity at end of scout"
+Nico_Teeter_2,,,1010,6.383,2175,large,lowest_point_after_tilt,,,rem_dogs val; very narrow scout f934-1220 (~286 frames)
+Nico_Teeter_3,,,1453,8.831,2777,large,lowest_point_after_tilt,,,"rem_dogs val; extremely narrow scout f1426-1472 (~46 frames), all frames show board tilted; low precision"
+Nico_Teeter_4,,,906,10.753,6978,large,lowest_point_after_tilt,,,rem_dogs val; activity mid-scout
+Noodle_Teeter_1,,,2079,10.866,2204,large,lowest_point_after_tilt,,,rem_dogs val; very narrow scout f1936-2243
+Noodle_Teeter_2,,,1540,7.406,989,large,lowest_point_after_tilt,,,"rem_dogs val; multiple figures in scout, anchor approximate"
+Noodle_Teeter_4,,,1572,8.092,1542,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Noodle_Teeter_5,,,1419,6.724,811,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Pizza_Teeter_1,,,1985,10.410,2140,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Pizza_Teeter_2,,,1571,7.619,1073,large,lowest_point_after_tilt,,,rem_dogs val; clear teeter activity
+Pizza_Teeter_3,,,2422,13.074,2982,large,lowest_point_after_tilt,,,rem_dogs val; very narrow scout f2393-2457 (~64 frames)
+Pizza_Teeter_4,,,2210,12.493,3285,large,lowest_point_after_tilt,,,rem_dogs val; very narrow scout f2164-2252 (~88 frames)
+Raina_Teeter_1,,,1727,21.522,14326,large,lowest_point_after_tilt,,,rem_dogs val; activity at end of wide scout
+Raina_Teeter_2,,,1596,16.736,10086,large,lowest_point_after_tilt,,,rem_dogs val; activity in second half of scout
+Raina_Teeter_3,,,1896,9.383,1483,large,lowest_point_after_tilt,,,rem_dogs val; very narrow scout f1858-1931 (~73 frames)
+Raina_Teeter_4,,,1010,11.597,7389,large,lowest_point_after_tilt,,,"rem_dogs val; very wide scout, hard to localize teeter; anchor low confidence"
+Revv_Teeter_1,1463,10.654,,,4559,small,hind_legs_leave_teeter,,,rem_dogs val; SMALL DOG (SPRING-OFF strategy); activity at end of scout
+Revv_Teeter_2,1402,7.284,,,1442,small,hind_legs_leave_teeter,,,rem_dogs val; SMALL DOG (SPRING-OFF strategy); clear spring-off
+Revv_Teeter_3,1481,6.104,,,-67,small,hind_legs_leave_teeter,,,rem_dogs val; SMALL DOG (SPRING-OFF strategy); clear spring-off
+Revv_Teeter_4,1419,7.122,,,1210,small,hind_legs_leave_teeter,,,rem_dogs val; SMALL DOG (SPRING-OFF strategy); clear spring-off
+Revv_Teeter_5,1339,7.605,,,2026,small,hind_legs_leave_teeter,,,rem_dogs val; SMALL DOG (SPRING-OFF strategy); clear spring-off
+Rumchata_Teeter_1,,,1547,8.486,2040,large,lowest_point_after_tilt,1284,+756,rem_dogs val; clear teeter contact; HAS GT; err vs GT=+756ms
+Rumchata_Teeter_2,,,1404,6.693,843,large,lowest_point_after_tilt,388,+455,rem_dogs val; clear teeter contact; HAS GT; err vs GT=+455ms
+Rumchata_Teeter_3,,,1402,7.421,1579,large,lowest_point_after_tilt,1284,+295,rem_dogs val; clear teeter contact; HAS GT; err vs GT=+295ms
+Rumchata_Teeter_4,,,1389,27.412,21625,large,lowest_point_after_tilt,22060,-435,rem_dogs val; large trim_offset (24.7s) consistent with large GT (22060ms); alignment within 435ms of GT; HAS GT; err vs GT=-435ms

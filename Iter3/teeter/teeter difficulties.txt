@@ -1,0 +1,160 @@
+TEETER REP VAL — DIFFICULTIES ENCOUNTERED
+=========================================
+
+Companion notes to Teeter Alignment Results_rem_dogs.csv. Per-rep visual
+anchor picking on the 16 rem_dogs (Aeros, Cayenne, Chester, Delta, Derby,
+Dolphin, Goose, Izzy, Jyn, Kahlua, Nico, Noodle, Pizza, Raina, Revv,
+Rumchata) was generally harder than for the original 6 dogs (Arya, Sass,
+Vivi, Zazu, Tigger, Rockett). Dog teeter size.txt classifies all rem_dogs
+as LARGE except Revv. Large-dog strategy uses the TEETER-CONTACT anchor
+(first frame the board's left/down end touches the ground) and aligns to
+the pressure dip-and-rise plateau. Small-dog strategy (Revv only) uses the
+SPRING-OFF anchor (rear paws leave teeter) and aligns to the right base
+of the first post-low Amag_F peak.
+
+==========================================================================
+GENERIC DIFFICULTIES THAT AFFECT MOST REM_DOGS REPS
+==========================================================================
+
+1. Wide-shot videos. Most reps were filmed from a position where the dog
+   is small in the frame. The teeter board (red ramp) is usually clearly
+   visible, but the moment the down-end touches ground is hard to pick to
+   better than ±5–15 frames because the board's pixel-level descent is
+   subtle and the dog's body often partially occludes the contact end.
+
+2. Handler usually visible. In most reps a handler runs alongside the
+   dog. For small-dog teeter (Revv) this makes silhouette separation
+   harder than the cleaner Rockett scout reads.
+
+3. Occluded contact end. For several reps the camera angle puts the
+   board's down-end behind a pillar, the handler, or the dog itself at the
+   moment of ground contact. In those cases I picked the first frame the
+   board's tilt angle stops decreasing (per the TEETER-CONTACT memory
+   note: "use board tilt angle when contact point is occluded").
+
+4. Narrow scout windows. Several reps had very tight trim windows that
+   produce 16-frame scouts spanning <100 video frames (~0.4s at 240fps).
+   At that span, all scout tiles can show the dog mid-teeter and the
+   contact moment may not be directly observed. These are noted in the
+   CSV with their span ranges.
+
+5. No GT for 15 of 16 dogs. Only Rumchata has GT. Rumchata refined
+   errors are +295 to +756ms on T1–T3, and -435ms on T4 (which itself has
+   a GT of 22060ms because the rep's trim_offset is 24.7s — a delayed-
+   start rep, not a GT anomaly).
+
+==========================================================================
+PER-DOG OBSERVATIONS
+==========================================================================
+
+Aeros — medium dog, board contact usually visible. T2 has wide scout
+  span; anchor picked early and the resulting offset (~12s) is large,
+  consistent with a partial trim mismatch. T1, T3, T4 have clear contact.
+
+Cayenne — generally large dog, clear teeter activity. T2 has a very wide
+  scout (>1100 frames) so multiple teeter passes are possible; picked the
+  clearest contact frame. T4 produced the only negative offset for the
+  dog (-150ms).
+
+Chester — black dog on green turf, decent contrast. T1 has narrow scout
+  (~183 frames) but dog visible throughout. T2 has wide scout, anchor
+  picked from the late teeter contact.
+
+Delta — small dog visible only late in scouts; picks low confidence.
+  Resulting offsets (12–17s) are larger than typical, consistent with
+  master-trim mismatches that I cannot fix without re-running trim_imu.
+  Visual anchors are still preserved in the CSV.
+
+Derby — clear teeter activity in T1 and T3. T2 scout shows running motion
+  consistent with pre- or post-teeter (possible TRIM MISMATCH); the
+  3134ms offset is larger than expected. T4 has activity in mid-scout,
+  picked the clearest moment.
+
+Dolphin — multiple figures throughout the scouts; picked the dog
+  silhouette for each rep. Offsets are tight (0.9–2.1s) which is the
+  most consistent of any rem_dog.
+
+Goose — large black dog, clear teeter activity. T1 and T4 have anchors
+  near scout end (likely TRIM MISMATCH given offsets of 9.3s, 3.8s).
+  T2 has a TIGHT TRIM (only ~21 frame span, f1734-1755) — the dog is on
+  the teeter throughout the scout, anchor picked at scout midpoint.
+
+Izzy — clear teeter contact across all 5 reps. T4 has trim_offset near
+  zero (0.06s), meaning the trim region begins at the IMU stream start.
+  Tight ~0.3-2.3s offsets across reps suggest reliable picks.
+
+Jyn — small dog with handler in scout. T1 and T4 produced ALIGNMENT
+  FAILURES (insufficient pressure peaks for the large-dog detector). The
+  visual anchor frames are preserved in the CSV. T2 and T3 aligned
+  successfully with ~1-2s offsets.
+
+Kahlua — small-medium dog. T1 has narrow scout (~213 frames) with dog
+  on teeter throughout. T2 anchor in mid-scout teeter activity; offset
+  9.2s is large, possible TRIM MISMATCH. T3 produced a negative offset
+  (-2001ms), indicating the trim region begins after the visible teeter.
+  T4 clean.
+
+Nico — dark dog. T2 and T3 have very narrow scouts (~286 and ~46 frames
+  respectively); T3 in particular has all 16 scout tiles within 46 frames,
+  so the contact-frame precision is very low (~0.04s scout span vs the
+  typical ±5-frame visual precision). T1 anchor late in scout produced an
+  18.3s offset, almost certainly a TRIM MISMATCH.
+
+Noodle — clear teeter activity across all 4 reps (no T3 in the dataset).
+  T1 has narrow scout. Offsets cluster 0.8–2.2s.
+
+Pizza — large dog, clear teeter activity. T3 and T4 have very narrow
+  scouts (~64 and ~88 frames) but with the dog on teeter throughout. All
+  4 reps aligned cleanly.
+
+Raina — multiple wide scouts with motion ambiguity. T1 and T2 produced
+  large offsets (14.3s, 10.1s), consistent with TRIM MISMATCHES — the
+  visible teeter activity is at the end of the scout, suggesting trim
+  starts well before the actual teeter. T3 narrow scout. T4 wide scout
+  with ambiguous activity.
+
+Revv — SMALL DOG (only one in rem_dogs). Uses SPRING-OFF strategy. Dog
+  in red shirt area, scouts show clear spring-off motion in T2-T5.
+  T1 offset (4.6s) is larger than the others, possible TRIM MISMATCH.
+  Per the JUMPON/JUMPOFF memory note, the heuristic targets the BASE
+  of the post-low Amag peak (foot landing), not partway up the rising
+  edge.
+
+Rumchata — large dog, the only rem_dog with GT. T1=+756ms, T2=+455ms,
+  T3=+295ms, T4=-435ms. T4 has a large trim_offset (24.7s) and a large
+  GT (22060ms) — together they're consistent (rep with a delayed start),
+  not an anomaly.
+
+==========================================================================
+ALIGNMENT FAILURES (visual anchor preserved, IMU detector failed)
+==========================================================================
+
+Jyn_Teeter_1: large-dog detector raised "Could not find enough pressure
+  peaks for teeter alignment". Visual anchor f1517 is committed in the
+  CSV. The trim window has 520 rows and pressure may simply lack the
+  expected dip-and-rise pattern (small-ish dog on teeter doesn't load
+  the pressure sensor enough). Could be re-run with strategy='small'
+  if Jyn is ever re-classified.
+
+Jyn_Teeter_4: same failure mode as T1. Visual anchor f1524 preserved.
+
+==========================================================================
+WHAT THE PER-REP CSV "REM_DOGS VAL" NOTE MEANS
+==========================================================================
+
+For each rep in the CSV, that note means I:
+  1. Generated a 4x4 grid of 16 frames from the rep's video, sampled
+     across the suspected teeter window (typically ±200 frames around
+     the heuristic midpoint).
+  2. Read the grid as a single image.
+  3. Picked TEETER-CONTACT (large dogs) or SPRING-OFF (Revv/small) from
+     the closest scout tile.
+  4. Ran teeter_aligner with the appropriate strategy and anchor name.
+  5. Saved the rep's storyboard to
+     Iter3/teeter/Results/Storyboards/rem_dogs_val/{rep}_script.png .
+
+For reps with large offsets (>5s) the most likely cause is a TRIM
+MISMATCH — the master alignment's trim window does not contain the actual
+teeter activity, so the IMU detector locks onto a non-teeter pressure
+pattern. The visual frame numbers in the CSV are still good and will
+become useful once the master alignment is fixed.

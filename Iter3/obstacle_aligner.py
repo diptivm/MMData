@@ -14,14 +14,8 @@ import numpy as np
 import pandas as pd
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.path.dirname(_HERE)
-for _extra_path in (
-    _ROOT,
-    os.path.join(_ROOT, 'Tools'),
-    os.path.join(_ROOT, 'MMData Tools'),
-):
-    if _extra_path not in sys.path:
-        sys.path.insert(0, _extra_path)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 
 from preprocessing import preprocess_imu
 from mmdata_utils import find_video_csv_pair

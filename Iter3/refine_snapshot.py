@@ -39,11 +39,10 @@ import sys
 import pandas as pd
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.path.dirname(_HERE)
-if _ROOT not in sys.path:
-    sys.path.insert(0, _ROOT)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 
-from MMData import capture_sync_screenshot
+from mmdata_helpers import capture_sync_screenshot
 from mmdata_utils import find_video_csv_pair
 
 
@@ -91,7 +90,7 @@ def main():
 
     if args.output is None:
         rep = os.path.basename(os.path.normpath(args.dir))
-        out_dir = os.path.join(_ROOT, 'tmp', 'refine')
+        out_dir = os.path.join(_HERE, 'tmp', 'refine')
         os.makedirs(out_dir, exist_ok=True)
         args.output = os.path.join(out_dir, f'{rep}_f{args.frame}_o{args.offset}.png')
 

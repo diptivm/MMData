@@ -11,7 +11,7 @@ Additions to `alignment_heuristics_aframe.md` learned during the Train phase on 
 | Vivi_Aframe_1  | 7.527                        | 7.713                     | −186   |
 | Zazu_Aframe_1  | 14.545                       | 14.517                    | +28    |
 
-Do NOT apply any numerical refinement (no accel gate, no top-N rescanning, no Amag-snap window search) at the FIXED phase. Accept the script's deepest-pressure-min offset as-is and let the RELATIVE and STRIDE phases catch and correct any residual apex mis-localization visually.
+Do NOT apply any numerical refinement (no accel gate, no top-N rescanning, no Amag-snap window search) at the FIXED phase. Accept the script's deepest-pressure-min offset as-is and let the subsequent visual verificiation steps catch and correct any residual apex mis-localization visually.
 
 **Visual cue from the phased walkthrough:** on all four training reps the APEX IMU point sits in the quiet region *between two distinct `Amag_F` clusters* — the first cluster is the ascent-side stride/foot impulses, the second is the descent-side impulses. If the candidate APEX line lands inside either cluster rather than in the quiet gap between them, the FIXED offset is wrong.
 

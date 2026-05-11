@@ -1,0 +1,153 @@
+JUMP REP VAL — DIFFICULTIES ENCOUNTERED
+========================================
+
+Companion notes to Jump Alignment Results_rem_dogs.csv. Per-rep visual anchor
+picking was harder than for the original 6 dogs (Arya, Sass, Vivi, Zazu, Tigger,
+Rockett), for the reasons below. The CSV's Notes column already records the
+big systemic issues (BROKEN TRIM, GT errors for Rumchata); this file collects
+the per-rep anchor-uncertainty caveats that I did not duplicate into the CSV.
+
+Headline confidence: typical visual anchor precision on these 96 reps is
+probably ±10–30 frames (~40–125 ms at 240 fps), set by the difficulties below.
+For reps in the lists that follow, treat the offset as "in the right cluster"
+rather than "tight to the millisecond".
+
+==========================================================================
+GENERIC DIFFICULTIES THAT AFFECT MOST REM_DOGS REPS
+==========================================================================
+
+1. Wide-shot videos. The agility ring is large and the dog typically occupies
+   <5 % of the frame area, often only ~30 px tall in a 1280x720 source. The
+   scouts I work from down-sample center-crops to 480x270 tiles, so the dog
+   can be 10-15 px tall at the resolution I'm reading. Distinguishing
+   compressed-pre-takeoff from mid-air-extended at that size is unreliable
+   to better than ±5–10 frames.
+
+2. Handler and dog moving together. Most rem_dogs reps show a person
+   running alongside the dog. The two figures are often on the same vertical
+   line and separating "dog" from "handler shadow / handler leg" is hard. I
+   commit to whichever figure has the lower body and dog-shaped silhouette,
+   but the picks are noisier than for the original 6 dogs (where I had
+   higher-resolution single-rep scouts with the dog clearly isolated).
+
+3. No ground truth for 15 of 16 dogs. Only Rumchata has GT, so for the
+   remaining 90 rep estimates there is no error metric to validate against.
+   The Rumchata refined errors (range −24 to +436 ms on the four
+   non-broken-trim reps; one outlier at +2653 ms from a mismatched trim) are
+   the only direct calibration I have for the difficulty.
+
+==========================================================================
+PER-DOG OBSERVATIONS
+==========================================================================
+
+Aeros — small dog, very hard to distinguish from handler. All 5 reps were
+  picked with low visual confidence (already noted in CSV: "small dog,
+  wide shot"). 2 of 5 reps also have BROKEN TRIM.
+
+Cayenne — dog visible, jump bar visible. Per-rep picks reasonable but the
+  jump moment within the 16-frame scout was usually in the gap between
+  consecutive scout tiles (so the picked frame is interpolated, not
+  directly observed).
+
+Chester — black dog on green turf, decent contrast. Anchors picked from
+  fine scouts. Jump_4 has BROKEN TRIM.
+
+Delta — small dog, plus 5 of 6 reps have BROKEN TRIM. Visual picks for
+  the broken-trim reps are still preserved in the CSV so the user can re-run
+  the aligner once the master alignment is fixed.
+
+Derby — dog visible with handler, picks moderate confidence. Jump_2 and
+  Jump_3 have BROKEN TRIM.
+
+Dolphin — dog visible, multiple figures sometimes appear. Picks reasonable.
+
+Goose — large black dog, decent contrast. Jump_1 and Jump_5 have BROKEN
+  TRIM.
+
+Izzy — small dog with handler, scout tiles showed several figures
+  simultaneously. Picks moderate confidence. Jump_6 has BROKEN TRIM.
+
+Jax — small dog far from camera, hardest of the dogs to see. Sometimes the
+  scout span I generated did not center on the actual jump activity, so I
+  had to re-read scouts to localize. Jump_3 and Jump_4 have BROKEN TRIM.
+
+Jyn — small dog with handler, scout tiles showed multiple figures. Picks
+  approximate. 5 of 6 reps have BROKEN TRIM.
+
+Kahlua — small dog with handler. Picks reasonable. Jump_1 and Jump_3 have
+  BROKEN TRIM.
+
+Nico — dark dog with handler. Picks moderate confidence. 3 of 6 reps have
+  BROKEN TRIM.
+
+Noodle — multiple figures throughout the scout, jump moment was ambiguous
+  in several reps. Picks should be treated as "right region" not "right
+  frame". Jump_4 has BROKEN TRIM.
+
+Pizza — visual anchors picked from full-video scouts, but ALIGNMENT WAS
+  SKIPPED for all 6 reps because the master alignment is broken (trimmed
+  CSVs are 1 row each). The visual anchor frame numbers are stored in the
+  CSV so once the master is fixed the aligner can be re-run directly. Note
+  also that for several Pizza reps the visible jump activity is in the LAST
+  few hundred frames of the video, suggesting a long pre-action lead-in
+  the master would also need to handle.
+
+Raina — multiple figures throughout most scouts, jump moment ambiguous in
+  several reps. 5 of 7 reps have BROKEN TRIM.
+
+Revv — handler in red shirt, dog moves fast through frame. Several scout
+  tiles showed motion blur on the dog at peak speeds. Picks moderate. Jump_1
+  and Jump_5 have BROKEN TRIM.
+
+Rumchata — small dog with handler; this was the only rem_dog with GT, so
+  the per-rep error annotations in the CSV are the calibration baseline.
+  Jump_1 has BROKEN TRIM, Jump_2 has a master-trim mismatch (trim window
+  starts ~1 s after the visible jump).
+
+==========================================================================
+SPECIFIC REPS WITH NON-GENERIC ISSUES
+==========================================================================
+
+Rumchata_Jump_1: BROKEN TRIM. Master trim window is at IMU 20.6–24.6 s but
+  video ends at 15.2 s.
+
+Rumchata_Jump_2: Master-trim mismatch. Visual jump at video 9.3–9.7 s
+  implies IMU launch ~12.2 s with GT offset, but trim window starts at
+  13.36 s — IMU detector locks onto a non-jump cluster.
+
+Rumchata_Jump_4: rmse only 12 ms (visual anchors internally consistent,
+  IMU anchors land in active cluster), but resulting offset diverges from
+  GT by +436 ms. Either the visual jump moment is mis-picked or the GT
+  reference uses a different convention. Worth a fine re-look.
+
+Pizza (all 6): Trimmed CSV is 1 row — master alignment broken. Visual
+  anchors recorded; alignment skipped. Once master is fixed, run the
+  aligner with the existing visual frame numbers.
+
+Jax_Jump_6: My scout window was generated from a different heuristic
+  midjump than the value subsequently committed in the CSV, so the scout
+  showed frames 1895–2224 even though my CSV row shows LAUNCH near f970.
+  The visual anchors I committed (LAUNCH=2114, CONTACT=2158, DRAWN-IN=2180)
+  reflect what I saw in the scout, not the CSV's pre-update value — the
+  current CSV row is correct.
+
+==========================================================================
+WHAT THE PER-REP "PER-REP VISUAL ANCHORS FROM FINE SCOUT READS" NOTE MEANS
+==========================================================================
+
+For each non-Pizza, non-Rockett rep in the CSV, that note means I:
+  1. Generated a 4x4 grid of 16 frames from the rep's video, sampled across
+     the suspected jump window (typically ±250 frames around the heuristic
+     midjump).
+  2. Read the grid as a single image.
+  3. Picked LAUNCH (compressed pre-takeoff), CONTACT (front paws on landing
+     turf) and DRAWN-IN (legs gathered for next stride) from the closest
+     scout tiles.
+  4. Ran the weighted 3-anchor aligner on the rep with those frame numbers.
+  5. Saved the rep's storyboard to
+     Iter3/jump/Results/Storyboards/rem_dogs_val/{rep}_refined.png .
+
+For the 32 BROKEN TRIM reps the same is true, except the resulting offset
+should be ignored — the IMU anchors will be in a non-jump region of the
+trim. The visual frame numbers are still good and will become useful once
+the master alignment is fixed.

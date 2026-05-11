@@ -24,9 +24,9 @@ The apex frame should correspond to a minimum in the pressure curve. Physically 
 
 How `aframe_aligner.py` finds this point: it calls `find_peaks` on the negated `Pressure_F` curve to enumerate local minima and returns the single deepest one (the index with the minimum `Pressure_F` value among those local minima). No acceleration gate is applied and no secondary/top-N ranking is considered.
 Common failure modes:
-- A deep pressure dip outside the aframe crossing (e.g. in the run-up or run-out region) can outrank the true apex dip. The trimmed IMU window is the first line of defense here; if a wrong region is still picked, flag it in the storyboard and correct in the RELATIVE/STRIDE phases.
-- The deepest pressure minimum can sit up to ~200 ms off the true apex on some reps. That residual error must be caught and corrected visually in the RELATIVE (JUMPON/JUMPOFF) and STRIDE (FIRST-STRIDE/LAST-STRIDE) phases, not by numerical post-processing in the FIXED phase.
-Always visually verify the returned apex point on the storyboard before accepting it.
+- A deep pressure dip outside the aframe crossing (e.g. in the run-up or run-out region) can outrank the true apex dip. The trimmed IMU window is the first line of defense here; if a wrong region is still picked, flag it in the storyboard and correct in subsequent phases.
+- The deepest pressure minimum can sit up to ~200 ms off the true apex on some reps. That residual error must be caught and corrected visually, not by numerical post-processing in the FIXED phase.
+- Always visually verify the returned apex point on the storyboard before accepting it.
 
 Examples: See position of vertical red line in below images.
 Iter3/aframe/Examples/ANCHOR-APEX/arya/Arya_Aframe_1_ANCHOR-APEX_f1131_o1065.png

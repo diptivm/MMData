@@ -8,14 +8,14 @@ Arya_Teeter_3,2098,10.929,,,2188,small,hind_legs_leave_teeter,2461,-273,within 5
 Arya_Teeter_5,3015,14.153,,,1590,small,hind_legs_leave_teeter,1930,-340,within 500 ms
 Vivi_Teeter_2,1187,12.276,,,7330,small,hind_legs_leave_teeter,7381,-51,within 100 ms
 Vivi_Teeter_3,1505,9.775,,,3504,small,hind_legs_leave_teeter,2237,1267,OFF by +1267 ms; visual occluded by handler
-Vivi_Teeter_4,1454,7.186,,,1128,small,hind_legs_leave_teeter,1001,127,within 200 ms
+Vivi_Teeter_4,1454,7.186,,,1128,small,hind_legs_leave_teeter,1239,-111,within 200 ms; GT from Round2 Vivi_Teeter_5 entry (treat as T4)
 Sass_Teeter_2,,,1878,11.086,3261,large,hind_legs_leave_teeter,3541,-280,within 500 ms
 Sass_Teeter_3,,,1664,14.575,7641,large,hind_legs_leave_teeter,8361,-720,OFF by -720 ms; visual revised earlier per feedback but residual error suggests IMU detection picked wrong feature
-Sass_Teeter_4,,,1850,13.116,5407,large,hind_legs_leave_teeter,5403,4,within 100 ms
+Sass_Teeter_4,,,1850,13.116,5407,large,hind_legs_leave_teeter,5453,-46,within 100 ms; GT from Round2 Sass_Teeter_5 entry (treat as T4)
 Zazu_Teeter_2,,,1575,8.066,1504,large,hind_legs_leave_teeter,591,913,OFF by +913 ms; visual at clearly-tilted-board moment but IMU detection appears to be on a later feature than the true contact event
 Zazu_Teeter_3,,,2025,10.210,1773,large,hind_legs_leave_teeter,1690,83,within 100 ms
-Zazu_Teeter_4,,,1760,10.198,2865,large,hind_legs_leave_teeter,3134,-269,within 500 ms
+Zazu_Teeter_4,,,1760,10.198,2865,large,hind_legs_leave_teeter,3140,-275,within 500 ms; GT from Round2 Zazu_Teeter_5 entry (treat as T4)
 Tigger_Teeter_1,,,1698,13.645,6570,large,hind_legs_leave_teeter,6146,424,within 500 ms
 Tigger_Teeter_2,,,1495,10.819,4590,large,hind_legs_leave_teeter,4278,312,within 500 ms
 Tigger_Teeter_3,,,1584,13.006,6406,large,hind_legs_leave_teeter,6796,-390,within 500 ms
-Tigger_Teeter_4,,,1338,11.071,5496,large,hind_legs_leave_teeter,5403,93,within 100 ms
+Tigger_Teeter_4,,,1338,11.071,5496,large,hind_legs_leave_teeter,5496,0,within 100 ms; GT from Round2 Tigger_Teeter_5 entry (treat as T4)

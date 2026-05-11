@@ -40,7 +40,10 @@ These notes document *why* the current large-dog logic looks the way it does. Th
 """
 
 
-SECTION_FIXED_IMU_ADJ = ""
+SECTION_FIXED_IMU_ADJ = """
+## FIXED+IMU-ADJ additions
+
+"""
 
 SECTION_RELATIVE = ""
 

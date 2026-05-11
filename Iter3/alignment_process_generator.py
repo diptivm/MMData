@@ -71,9 +71,9 @@ For all [ANCHOR] keyframes of type [FIXED]:
 \t- The aligner script for the obstacle, {Obstacle_Name}_aligner.py, may be helfpul as a starting point for a candidate offset. Note, run the alignment script on the trimmed version of the IMU. The offset returned will also be relative to the trimmed IMU.
 """
 
-SECTION_FIXED_IMU_ADJ = """\t- However, a candidate offset needs to be verified on the plot. The script is based on numerical computation on the imu stream and sometimes can fail in ways that require intelligent verification on a plot of the stream. **Render a storyboard at the script's candidate offset, open and read it, and confirm the IMU line for the FIXED anchor lands where the heuristics require before accepting it. Any subsequent refinement (e.g. Amag-snap) must also be storyboard-verified.**
+SECTION_FIXED_IMU_ADJ = """\t- However, a candidate offset needs to be verified on the plot. The script is based on numerical computation on the imu stream and sometimes can fail in ways that require intelligent verification on a plot of the stream. **Render a storyboard at the script's candidate offset, open and read it, and confirm the IMU line for the FIXED anchor lands where the heuristics require before accepting it. Any subsequent refinement must also be storyboard-verified.**
         - The most common failure mode of the script is detecting features of the IMU stream in the wrong region of the plot.
-        - The offset returned by the script is relative to the trimmed IMU, and note that any subsequent visual verification should also focus on the trimmed IMU region only.
+        - The script finds an offset within the trimmed IMU, and note that any subsequent visual verification should also focus on the trimmed IMU region only.
         - One can solve for an offset that jointly optimizes the mapping of all visual anchors to IMU, by using the relative timestamps of the anchors as a template and sliding that template along the IMU stream (we could try visually narrow down the region intelligently rather than having to explore the full length). The only fixed constraint is the relative distances between the anchor points.
 \t\t- Once a satisfactory region is found, go to the next alignment phase
 
