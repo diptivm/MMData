@@ -1,2 +1,5 @@
 # Shift / padding experiments (large; regenerate locally)
 */Shifts/
+
+# Video outputs (regenerate or store outside git)
+*.mp4

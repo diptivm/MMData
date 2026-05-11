@@ -210,6 +210,9 @@ __marimo__/
 # Audio files
 *.wav
 
+# Video
+*.mp4
+
 # Images
 *.png
 *.jpg
